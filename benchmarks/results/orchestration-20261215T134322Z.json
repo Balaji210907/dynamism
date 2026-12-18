@@ -1,0 +1,145 @@
+{
+  "generated_at": "2026-12-15T13:43:14Z",
+  "router": "labelled deterministic stub (is_mock=True); simulated latency only",
+  "plan": {
+    "note": "POST /workflows measures interpretation, planning, validation and persistence with the stub planner.",
+    "model_plan": {
+      "p50_ms": 22.9,
+      "p95_ms": 35.3,
+      "min_ms": 20.9,
+      "max_ms": 35.3,
+      "n": 10
+    },
+    "deterministic_fallback": {
+      "p50_ms": 10.2,
+      "p95_ms": 12.4,
+      "min_ms": 9.0,
+      "max_ms": 12.4,
+      "n": 10
+    }
+  },
+  "sequential": {
+    "mode": "max_parallelism=1",
+    "runs": 5,
+    "successes": 5,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "simulated_task_delay_ms": 150.0,
+    "workflow_wall_ms": {
+      "p50_ms": 557.7,
+      "p95_ms": 582.9,
+      "min_ms": 521.0,
+      "max_ms": 582.9,
+      "n": 5
+    },
+    "workflow_wall_samples_ms": [
+      557.7,
+      521.0,
+      582.9,
+      561.7,
+      541.8
+    ],
+    "task_duration_ms": {
+      "p50_ms": 161.1,
+      "p95_ms": 170.2,
+      "min_ms": 157.5,
+      "max_ms": 170.2,
+      "n": 15
+    },
+    "task_queue_latency_ms": {
+      "p50_ms": 2.1,
+      "p95_ms": 9.2,
+      "min_ms": 1.0,
+      "max_ms": 9.2,
+      "n": 15
+    },
+    "overlap_runs": 0,
+    "max_concurrent_tasks_seen": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "parallel": {
+    "mode": "max_parallelism=2",
+    "runs": 5,
+    "successes": 5,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "simulated_task_delay_ms": 150.0,
+    "workflow_wall_ms": {
+      "p50_ms": 406.2,
+      "p95_ms": 421.7,
+      "min_ms": 393.0,
+      "max_ms": 421.7,
+      "n": 5
+    },
+    "workflow_wall_samples_ms": [
+      393.0,
+      406.1,
+      421.1,
+      406.2,
+      421.7
+    ],
+    "task_duration_ms": {
+      "p50_ms": 162.4,
+      "p95_ms": 181.7,
+      "min_ms": 158.2,
+      "max_ms": 181.7,
+      "n": 15
+    },
+    "task_queue_latency_ms": {
+      "p50_ms": 2.0,
+      "p95_ms": 22.1,
+      "min_ms": 1.5,
+      "max_ms": 22.1,
+      "n": 15
+    },
+    "overlap_runs": 5,
+    "max_concurrent_tasks_seen": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  "aggregation": {
+    "note": "Direct aggregate_workflow() call over a completed 3-task workflow, in-memory session.",
+    "runs": 20,
+    "aggregation_ms": {
+      "p50_ms": 0.7,
+      "p95_ms": 1.4,
+      "min_ms": 0.5,
+      "max_ms": 1.4,
+      "n": 20
+    },
+    "findings": 3,
+    "conflicts": 0
+  },
+  "cancellation": {
+    "note": "Measured from POST /cancel to the CANCELLED terminal state while tasks wait on a 2 s stub call.",
+    "runs": 3,
+    "cancel_latency_ms": {
+      "p50_ms": 32.3,
+      "p95_ms": null,
+      "min_ms": 31.3,
+      "max_ms": 58.4,
+      "n": 3
+    },
+    "final_states": [
+      "CANCELLED",
+      "CANCELLED",
+      "CANCELLED"
+    ]
+  },
+  "retry": {
+    "note": "One injected retryable MODEL_UNAVAILABLE error, then success.",
+    "final_status": "SUCCEEDED",
+    "t1_attempts": 2,
+    "t1_executions": 2,
+    "retry_count": 1
+  }
+}

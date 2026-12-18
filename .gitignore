@@ -24,9 +24,6 @@ data/
 .env
 .env.local
 
-# Benchmarks output
-benchmarks/results/
-
 # Local model weights. Downloaded on purpose with the scripts/fetch_*.py files.
 models/whisper/
 models/vision/

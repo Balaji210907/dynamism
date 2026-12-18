@@ -1,0 +1,168 @@
+{
+  "generated_at": "2026-12-15T17:25:34Z",
+  "router": "labelled deterministic stub (is_mock=True); no real model latency",
+  "single": {
+    "runs": 5,
+    "deliverables": [
+      "writ.executive_brief"
+    ],
+    "formats": [
+      "md",
+      "pdf",
+      "docx"
+    ],
+    "statuses": [
+      "GENERATED_WITH_WARNINGS",
+      "GENERATED_WITH_WARNINGS",
+      "GENERATED_WITH_WARNINGS",
+      "GENERATED_WITH_WARNINGS",
+      "GENERATED_WITH_WARNINGS"
+    ],
+    "wall_ms": {
+      "p50_ms": 189.1,
+      "min_ms": 176.8,
+      "max_ms": 475.4,
+      "n": 5
+    },
+    "timings": {
+      "source_resolution_ms": {
+        "p50_ms": 1.0,
+        "min_ms": 0.6,
+        "max_ms": 2.3,
+        "n": 5
+      },
+      "planning_ms": {
+        "p50_ms": 6.7,
+        "min_ms": 5.3,
+        "max_ms": 20.0,
+        "n": 5
+      },
+      "workflow_generation_ms": {
+        "p50_ms": 45.6,
+        "min_ms": 43.2,
+        "max_ms": 56.7,
+        "n": 5
+      },
+      "content_validation_ms": {
+        "p50_ms": 0.1,
+        "min_ms": 0.1,
+        "max_ms": 0.1,
+        "n": 5
+      },
+      "rendering_ms": {
+        "p50_ms": 22.7,
+        "min_ms": 21.4,
+        "max_ms": 126.0,
+        "n": 5
+      },
+      "artifact_validation_ms": {
+        "p50_ms": 10.3,
+        "min_ms": 7.8,
+        "max_ms": 146.9,
+        "n": 5
+      },
+      "persistence_ms": {
+        "p50_ms": 15.6,
+        "min_ms": 8.0,
+        "max_ms": 22.5,
+        "n": 5
+      },
+      "total_ms": {
+        "p50_ms": 123.8,
+        "min_ms": 112.8,
+        "max_ms": 384.6,
+        "n": 5
+      }
+    }
+  },
+  "multi": {
+    "runs": 3,
+    "deliverables": [
+      "writ.executive_brief",
+      "writ.technical_report",
+      "pres.management_review",
+      "dat.risk_matrix"
+    ],
+    "formats": {
+      "writ.executive_brief": [
+        "md",
+        "pdf",
+        "docx"
+      ],
+      "writ.technical_report": [
+        "pdf",
+        "docx"
+      ],
+      "pres.management_review": [
+        "pptx",
+        "pdf"
+      ],
+      "dat.risk_matrix": [
+        "xlsx",
+        "png"
+      ]
+    },
+    "approval_required": true,
+    "statuses": [
+      "GENERATED_WITH_WARNINGS",
+      "GENERATED_WITH_WARNINGS",
+      "GENERATED_WITH_WARNINGS"
+    ],
+    "wall_ms": {
+      "p50_ms": 554.2,
+      "min_ms": 451.1,
+      "max_ms": 796.6,
+      "n": 3
+    },
+    "timings": {
+      "source_resolution_ms": {
+        "p50_ms": 0.6,
+        "min_ms": 0.5,
+        "max_ms": 0.9,
+        "n": 3
+      },
+      "planning_ms": {
+        "p50_ms": 6.9,
+        "min_ms": 5.7,
+        "max_ms": 7.4,
+        "n": 3
+      },
+      "workflow_generation_ms": {
+        "p50_ms": 151.8,
+        "min_ms": 104.8,
+        "max_ms": 220.1,
+        "n": 3
+      },
+      "content_validation_ms": {
+        "p50_ms": 0.3,
+        "min_ms": 0.3,
+        "max_ms": 0.4,
+        "n": 3
+      },
+      "rendering_ms": {
+        "p50_ms": 104.5,
+        "min_ms": 85.1,
+        "max_ms": 473.0,
+        "n": 3
+      },
+      "artifact_validation_ms": {
+        "p50_ms": 43.6,
+        "min_ms": 40.3,
+        "max_ms": 44.3,
+        "n": 3
+      },
+      "persistence_ms": {
+        "p50_ms": 38.9,
+        "min_ms": 38.6,
+        "max_ms": 44.4,
+        "n": 3
+      },
+      "total_ms": {
+        "p50_ms": 471.6,
+        "min_ms": 379.9,
+        "max_ms": 717.9,
+        "n": 3
+      }
+    }
+  }
+}

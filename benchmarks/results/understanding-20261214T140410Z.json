@@ -1,0 +1,287 @@
+{
+  "generated": "2026-12-14T14:04:10Z",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10",
+  "runs_per_source": 3,
+  "samples": [
+    {
+      "name": "report.docx queue insert",
+      "count": 3,
+      "p50_ms": 13.42,
+      "p95_ms": 15.1,
+      "min_ms": 12.79,
+      "max_ms": 15.29
+    },
+    {
+      "name": "report.docx understanding job",
+      "count": 3,
+      "p50_ms": 59.68,
+      "p95_ms": 84.41,
+      "min_ms": 55.46,
+      "max_ms": 87.15
+    },
+    {
+      "name": "report.docx job CPU time",
+      "count": 3,
+      "p50_ms": 62.5,
+      "p95_ms": 90.62,
+      "min_ms": 62.5,
+      "max_ms": 93.75
+    },
+    {
+      "name": "revenue.xlsx queue insert",
+      "count": 3,
+      "p50_ms": 17.16,
+      "p95_ms": 21.05,
+      "min_ms": 14.01,
+      "max_ms": 21.48
+    },
+    {
+      "name": "revenue.xlsx understanding job",
+      "count": 3,
+      "p50_ms": 165.51,
+      "p95_ms": 186.27,
+      "min_ms": 155.99,
+      "max_ms": 188.58
+    },
+    {
+      "name": "revenue.xlsx job CPU time",
+      "count": 3,
+      "p50_ms": 156.25,
+      "p95_ms": 184.38,
+      "min_ms": 156.25,
+      "max_ms": 187.5
+    },
+    {
+      "name": "data.csv queue insert",
+      "count": 3,
+      "p50_ms": 11.61,
+      "p95_ms": 15.48,
+      "min_ms": 11.27,
+      "max_ms": 15.9
+    },
+    {
+      "name": "data.csv understanding job",
+      "count": 3,
+      "p50_ms": 55.91,
+      "p95_ms": 61.56,
+      "min_ms": 46.23,
+      "max_ms": 62.18
+    },
+    {
+      "name": "data.csv job CPU time",
+      "count": 3,
+      "p50_ms": 62.5,
+      "p95_ms": 62.5,
+      "min_ms": 46.88,
+      "max_ms": 62.5
+    },
+    {
+      "name": "screenshot.png queue insert",
+      "count": 3,
+      "p50_ms": 11.98,
+      "p95_ms": 13.48,
+      "min_ms": 10.4,
+      "max_ms": 13.64
+    },
+    {
+      "name": "screenshot.png understanding job",
+      "count": 3,
+      "p50_ms": 3585.15,
+      "p95_ms": 13941.95,
+      "min_ms": 3540.77,
+      "max_ms": 15092.71
+    },
+    {
+      "name": "screenshot.png job CPU time",
+      "count": 3,
+      "p50_ms": 33718.75,
+      "p95_ms": 79618.75,
+      "min_ms": 33375.0,
+      "max_ms": 84718.75
+    },
+    {
+      "name": "quarterly.png queue insert",
+      "count": 3,
+      "p50_ms": 11.11,
+      "p95_ms": 12.36,
+      "min_ms": 10.71,
+      "max_ms": 12.49
+    },
+    {
+      "name": "quarterly.png understanding job",
+      "count": 3,
+      "p50_ms": 3878.95,
+      "p95_ms": 4314.16,
+      "min_ms": 3606.56,
+      "max_ms": 4362.52
+    },
+    {
+      "name": "quarterly.png job CPU time",
+      "count": 3,
+      "p50_ms": 33093.75,
+      "p95_ms": 43682.81,
+      "min_ms": 32640.62,
+      "max_ms": 44859.38
+    },
+    {
+      "name": "meeting.wav queue insert",
+      "count": 3,
+      "p50_ms": 11.94,
+      "p95_ms": 12.01,
+      "min_ms": 11.78,
+      "max_ms": 12.02
+    },
+    {
+      "name": "meeting.wav understanding job",
+      "count": 3,
+      "p50_ms": 816.57,
+      "p95_ms": 1437.32,
+      "min_ms": 762.02,
+      "max_ms": 1506.29
+    },
+    {
+      "name": "meeting.wav job CPU time",
+      "count": 3,
+      "p50_ms": 3343.75,
+      "p95_ms": 4960.94,
+      "min_ms": 3171.88,
+      "max_ms": 5140.62
+    },
+    {
+      "name": "demo.mp4 queue insert",
+      "count": 3,
+      "p50_ms": 22.53,
+      "p95_ms": 34.1,
+      "min_ms": 11.54,
+      "max_ms": 35.38
+    },
+    {
+      "name": "demo.mp4 understanding job",
+      "count": 3,
+      "p50_ms": 3347.99,
+      "p95_ms": 3541.46,
+      "min_ms": 3181.46,
+      "max_ms": 3562.95
+    },
+    {
+      "name": "demo.mp4 job CPU time",
+      "count": 3,
+      "p50_ms": 78062.5,
+      "p95_ms": 82000.0,
+      "min_ms": 69656.25,
+      "max_ms": 82437.5
+    },
+    {
+      "name": "scan.pdf queue insert",
+      "count": 3,
+      "p50_ms": 30.74,
+      "p95_ms": 33.51,
+      "min_ms": 29.51,
+      "max_ms": 33.82
+    },
+    {
+      "name": "scan.pdf understanding job",
+      "count": 3,
+      "p50_ms": 999.51,
+      "p95_ms": 1535.85,
+      "min_ms": 833.98,
+      "max_ms": 1595.44
+    },
+    {
+      "name": "scan.pdf job CPU time",
+      "count": 3,
+      "p50_ms": 23265.62,
+      "p95_ms": 32462.5,
+      "min_ms": 19421.88,
+      "max_ms": 33484.38
+    }
+  ],
+  "sources": [
+    {
+      "source": "report.docx",
+      "format": "docx",
+      "input_bytes": 36847,
+      "observations": 49,
+      "p50_ms": 59.68,
+      "p95_ms": 84.41
+    },
+    {
+      "source": "revenue.xlsx",
+      "format": "xlsx",
+      "input_bytes": 13168,
+      "observations": 2,
+      "p50_ms": 165.51,
+      "p95_ms": 186.27
+    },
+    {
+      "source": "data.csv",
+      "format": "csv",
+      "input_bytes": 12775,
+      "observations": 1,
+      "p50_ms": 55.91,
+      "p95_ms": 61.56
+    },
+    {
+      "source": "screenshot.png",
+      "format": "png",
+      "input_bytes": 13538,
+      "observations": 8,
+      "p50_ms": 3585.15,
+      "p95_ms": 13941.95
+    },
+    {
+      "source": "quarterly.png",
+      "format": "chart_png",
+      "input_bytes": 4433,
+      "observations": 14,
+      "p50_ms": 3878.95,
+      "p95_ms": 4314.16
+    },
+    {
+      "source": "meeting.wav",
+      "format": "wav",
+      "input_bytes": 254214,
+      "observations": 8,
+      "p50_ms": 816.57,
+      "p95_ms": 1437.32
+    },
+    {
+      "source": "demo.mp4",
+      "format": "mp4",
+      "input_bytes": 13258,
+      "observations": 13,
+      "p50_ms": 3347.99,
+      "p95_ms": 3541.46
+    },
+    {
+      "source": "scan.pdf",
+      "format": "scanned_pdf",
+      "input_bytes": 9097,
+      "observations": 4,
+      "p50_ms": 999.51,
+      "p95_ms": 1535.85
+    }
+  ],
+  "failures": 0,
+  "retries": 0,
+  "python_traced_memory": {
+    "current_mb": 141.17,
+    "peak_mb": 233.5
+  },
+  "peak_rss_mb": 4756.5,
+  "gpu": {
+    "available": true,
+    "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "peak_allocated_mb": 4229.7,
+    "peak_reserved_mb": 4504.0
+  },
+  "notes": [],
+  "limitations": [
+    "In-process TestClient timing includes the whole ASGI stack but no network latency.",
+    "tracemalloc measures Python allocations only. Peak RSS is the process working set at the end of the run.",
+    "Peak GPU memory is the PyTorch allocator maximum; it does not include other processes.",
+    "Speech numbers use the local model that the probe found; without one, ASR reports unavailable.",
+    "OCR runs in-process; a restart clears the cached engine, so the first run includes engine load."
+  ]
+}

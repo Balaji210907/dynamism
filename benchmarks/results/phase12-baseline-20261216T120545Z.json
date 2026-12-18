@@ -1,0 +1,324 @@
+{
+  "label": "baseline",
+  "generated_at": "2026-12-16T12:05:09Z",
+  "dataset": "benchmarks/workloads/phase12 (synthetic, 13 files)",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 24,
+    "ram_total_mb": 24280.2,
+    "node": "v24.20.0",
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "vram_total_mb": 8151,
+      "vram_used_mb": 201,
+      "utilization_pct": 0
+    }
+  },
+  "samples": [
+    {
+      "name": "GET /health (deep, gateway down)",
+      "n": 10,
+      "unit": "ms",
+      "p50": 415.72,
+      "p95": 493.75,
+      "avg": 419.07,
+      "min": 384.4,
+      "max": 493.75
+    },
+    {
+      "name": "GET /projects (20 rows)",
+      "n": 20,
+      "unit": "ms",
+      "p50": 7.37,
+      "p95": 8.93,
+      "avg": 7.52,
+      "min": 6.62,
+      "max": 10.31
+    },
+    {
+      "name": "POST /uploads (5 dataset files)",
+      "n": 5,
+      "unit": "ms",
+      "p50": 18.69,
+      "p95": 50.14,
+      "avg": 28.4,
+      "min": 14.12,
+      "max": 50.14
+    },
+    {
+      "name": "POST /uploads (300 existing blobs)",
+      "n": 3,
+      "unit": "ms",
+      "p50": 32.03,
+      "p95": 33.89,
+      "avg": 32.49,
+      "min": 31.56,
+      "max": 33.89
+    },
+    {
+      "name": "Worker job (ingest+extract+understand)",
+      "n": 6,
+      "unit": "ms",
+      "p50": 65.46,
+      "p95": 629.46,
+      "avg": 173.19,
+      "min": 30.34,
+      "max": 629.46
+    },
+    {
+      "name": "Transformation wall time (1 deliverable, 3 files, stub)",
+      "n": 3,
+      "unit": "ms",
+      "p50": 108.43,
+      "p95": 222.74,
+      "avg": 141.84,
+      "min": 94.35,
+      "max": 222.74
+    },
+    {
+      "name": "  transformation stage artifact_validation_ms",
+      "n": 3,
+      "unit": "ms",
+      "p50": 19.2,
+      "p95": 436.96,
+      "avg": 156.89,
+      "min": 14.52,
+      "max": 436.96
+    },
+    {
+      "name": "  transformation stage content_validation_ms",
+      "n": 3,
+      "unit": "ms",
+      "p50": 0.43,
+      "p95": 0.71,
+      "avg": 0.51,
+      "min": 0.39,
+      "max": 0.71
+    },
+    {
+      "name": "  transformation stage persistence_ms",
+      "n": 3,
+      "unit": "ms",
+      "p50": 94.06,
+      "p95": 186.98,
+      "avg": 121.58,
+      "min": 83.7,
+      "max": 186.98
+    },
+    {
+      "name": "  transformation stage planning_ms",
+      "n": 3,
+      "unit": "ms",
+      "p50": 24.09,
+      "p95": 34.87,
+      "avg": 27.5,
+      "min": 23.53,
+      "max": 34.87
+    },
+    {
+      "name": "  transformation stage rendering_ms",
+      "n": 3,
+      "unit": "ms",
+      "p50": 44.46,
+      "p95": 46.83,
+      "avg": 44.74,
+      "min": 42.94,
+      "max": 46.83
+    },
+    {
+      "name": "  transformation stage source_resolution_ms",
+      "n": 3,
+      "unit": "ms",
+      "p50": 2.22,
+      "p95": 6.61,
+      "avg": 3.52,
+      "min": 1.74,
+      "max": 6.61
+    },
+    {
+      "name": "  transformation stage total_ms",
+      "n": 3,
+      "unit": "ms",
+      "p50": 340.68,
+      "p95": 949.59,
+      "avg": 539.93,
+      "min": 329.51,
+      "max": 949.59
+    },
+    {
+      "name": "  transformation stage workflow_generation_ms",
+      "n": 3,
+      "unit": "ms",
+      "p50": 109.86,
+      "p95": 154.68,
+      "avg": 120.3,
+      "min": 96.35,
+      "max": 154.68
+    },
+    {
+      "name": "Security verification (verify_content)",
+      "n": 20,
+      "unit": "ms",
+      "p50": 6.77,
+      "p95": 7.71,
+      "avg": 6.9,
+      "min": 5.75,
+      "max": 7.9
+    },
+    {
+      "name": "Output inspection (markdown)",
+      "n": 50,
+      "unit": "ms",
+      "p50": 0.26,
+      "p95": 0.27,
+      "avg": 0.24,
+      "min": 0.2,
+      "max": 0.43
+    },
+    {
+      "name": "Release gate composition",
+      "n": 50,
+      "unit": "ms",
+      "p50": 0.11,
+      "p95": 0.12,
+      "avg": 0.11,
+      "min": 0.11,
+      "max": 0.15
+    },
+    {
+      "name": "Orchestration workflow wall (3 stub tasks, 50ms delay)",
+      "n": 2,
+      "unit": "ms",
+      "p50": 368.16,
+      "p95": 396.6,
+      "avg": 368.16,
+      "min": 339.72,
+      "max": 396.6
+    },
+    {
+      "name": "Orchestration queue wait",
+      "n": 6,
+      "unit": "ms",
+      "p50": 16.31,
+      "p95": 21.27,
+      "avg": 15.87,
+      "min": 11.34,
+      "max": 21.27
+    },
+    {
+      "name": "GET /metrics/summary (4,000 req + 2,000 stage rows)",
+      "n": 10,
+      "unit": "ms",
+      "p50": 179.32,
+      "p95": 213.35,
+      "avg": 167.83,
+      "min": 118.82,
+      "max": 213.35
+    },
+    {
+      "name": "GET /reviews/{version_id} workspace",
+      "n": 5,
+      "unit": "ms",
+      "p50": 39.14,
+      "p95": 98.57,
+      "avg": 49.42,
+      "min": 30.4,
+      "max": 98.57
+    },
+    {
+      "name": "POST /reviews/approve",
+      "n": 1,
+      "unit": "ms",
+      "p50": 59.25,
+      "p95": 59.25,
+      "avg": 59.25,
+      "min": 59.25,
+      "max": 59.25
+    },
+    {
+      "name": "POST /exports (3 formats)",
+      "n": 1,
+      "unit": "ms",
+      "p50": 38.05,
+      "p95": 38.05,
+      "avg": 38.05,
+      "min": 38.05,
+      "max": 38.05
+    },
+    {
+      "name": "GET /exports file download",
+      "n": 3,
+      "unit": "ms",
+      "p50": 23.98,
+      "p95": 24.31,
+      "avg": 22.35,
+      "min": 18.76,
+      "max": 24.31
+    }
+  ],
+  "notes": [
+    "GET /health/ready is not present in this build.",
+    "Task start/queue insertion: 36.42 ms",
+    "Ingestion task final status: PLANNED",
+    "Transformation statuses: GENERATED_WITH_WARNINGS, GENERATED_WITH_WARNINGS, GENERATED_WITH_WARNINGS",
+    "Files exported and downloaded: 3/3",
+    "Benchmark runs completed without failed or retried pipeline steps; failure/retry behaviour is tested separately in the reliability suite."
+  ],
+  "limitations": [
+    "FastAPI TestClient timing includes the full ASGI stack but excludes TCP/TLS network latency.",
+    "Pipeline/transformation numbers use the labelled deterministic stub router (is_mock=True) so they measure framework overhead, not model inference.",
+    "Live inference is measured separately on the installed local model.",
+    "RSS is the benchmark process working set; peak is sampled every 0.1 s.",
+    "Single run on one machine; differences below ~10% are noise on a laptop."
+  ],
+  "storage_growth_generation_bytes": 118723,
+  "export_success_rate": 1.0,
+  "throughput": {
+    "transformations_per_minute_stub": 553.37,
+    "worker_jobs_per_minute": 916.6
+  },
+  "storage_bytes": {
+    "data_dir_after_runs": 220221,
+    "growth_during_generation": 118723,
+    "database_bytes": 2146304
+  },
+  "live_inference": {
+    "available": true,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "runtime": "ollama",
+    "is_mock": false,
+    "cold_ms": 7687.31,
+    "warm_ms": [
+      859.95,
+      663.8
+    ],
+    "warm_p50_ms": 761.88,
+    "gateway_timing": {
+      "queue_ms": 0.0,
+      "first_token_ms": null,
+      "total_ms": 298.85
+    },
+    "usage": {
+      "prompt_tokens": 23,
+      "completion_tokens": 2
+    },
+    "note": "Real local Ollama model through the Model Router; single call cold, two calls warm."
+  },
+  "resources": {
+    "wall_seconds": 35.26,
+    "process_cpu_seconds": 21.25,
+    "process_cpu_percent_of_one_core": 60.3,
+    "peak_rss_mb": 234.1,
+    "tracemalloc_peak_mb": 55.13,
+    "gpu_after": {
+      "name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "vram_total_mb": 8151,
+      "vram_used_mb": 6292,
+      "utilization_pct": 0
+    }
+  },
+  "failure_rate": 0.0,
+  "retry_rate": 0.0
+}

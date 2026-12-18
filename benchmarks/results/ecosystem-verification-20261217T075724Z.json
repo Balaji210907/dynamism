@@ -1,0 +1,158 @@
+{
+  "generated_at": "2026-12-17T07:56:06Z",
+  "project_id": "prj_01MA1G0MS258A6CSD7N51KJYDT",
+  "ocr_task_id": "tsk_01MA1G0MYMZMV8KC04VSV2E5HC",
+  "ocr": {
+    "observations": 14,
+    "paddleocr_observations": 7,
+    "models_seen": [
+      "moondream2-2025-06-21",
+      "paddleocr-ppocrv6"
+    ],
+    "expected_png_text_found": true,
+    "expected_pdf_text_found": true,
+    "sample": {
+      "id": "obs_01MA1G1EG45VG5PXKYD9AJ7273",
+      "schema_version": 1,
+      "project_id": "prj_01MA1G0MS258A6CSD7N51KJYDT",
+      "task_id": "tsk_01MA1G0MYMZMV8KC04VSV2E5HC",
+      "source_id": "src_01MA1G0MZ522X9Y86GWDF3VVJG",
+      "job_id": "job_01MA1G0PFD7R8YRX2WPSF3FZEX",
+      "modality": "image",
+      "observation_type": "ocr_text",
+      "label": "OCR block 1",
+      "text": "DYNAMISM OCR test 2026",
+      "structured": {
+        "block_index": 0,
+        "ocr_engine": "PaddleOCR 3.8.0",
+        "scale_applied": 1.0,
+        "untrusted_content": true,
+        "instruction_signals": []
+      },
+      "locator": {
+        "scope": "image",
+        "original_width": 640,
+        "original_height": 220,
+        "coordinate_space": "original_pixels",
+        "bbox": [
+          30.0,
+          44.0,
+          466.0,
+          78.0
+        ],
+        "region_id": "ocr_1"
+      },
+      "related_sources": [],
+      "confidence": 0.9999,
+      "confidence_basis": "ocr_engine_score",
+      "uncertainty": null,
+      "evidence_class": "extracted",
+      "extraction_method": "PaddleOCR 3.8.0",
+      "adapter_id": "image.ocr",
+      "adapter_version": "1.0",
+      "model_id": "paddleocr-ppocrv6",
+      "model_version": "3.8.0",
+      "validation_status": "unvalidated",
+      "warnings": [],
+      "created_at": "2026-12-17T07:56:32.646544"
+    }
+  },
+  "rag_task_id": "tsk_01MA1G21HRVX86NE7JZH5VP71K",
+  "index": {
+    "chunks_indexed": 1,
+    "embedding_used": true,
+    "embedding_model": "mdl_nomic_embed",
+    "embedding_error": null
+  },
+  "search": {
+    "retrieval_mode": "hybrid",
+    "embedding_used": true,
+    "rerank_applied": true,
+    "rerank_model": "mdl_bge_reranker_v2_m3",
+    "rerank_error": null,
+    "top_text_reranked": "Acme Robotics builds warehouse automation cells in Pune. The Helix gripper arm reduced package damage by 18 percent duri",
+    "rerank_scores": [
+      0.977671
+    ],
+    "top_text_without_rerank": "Acme Robotics builds warehouse automation cells in Pune. The Helix gripper arm reduced package damage by 18 percent duri"
+  },
+  "evaluation": {
+    "summary": {
+      "cases": 3,
+      "precision_at_k": 0.6667,
+      "recall_at_k": 0.6667,
+      "mrr": 0.6667,
+      "ndcg_at_k": 0.6667,
+      "citation_accuracy": 1.0,
+      "latency_ms_mean": 3153.35,
+      "latency_ms_p95": 3275.86
+    },
+    "rerank_applied": true,
+    "modes": [
+      "hybrid"
+    ]
+  },
+  "control_center": {
+    "principals_mode": "local",
+    "principals_count": 1,
+    "stored_benchmark_runs": 18,
+    "registered_models": [
+      {
+        "id": "mdl_qwen3_4b_instruct",
+        "state": "AVAILABLE",
+        "capabilities": [
+          "chat",
+          "text_generation",
+          "reasoning",
+          "summarisation",
+          "classification",
+          "information_extraction",
+          "translation",
+          "long_context"
+        ]
+      },
+      {
+        "id": "mdl_nomic_embed",
+        "state": "AVAILABLE",
+        "capabilities": [
+          "embeddings"
+        ]
+      },
+      {
+        "id": "mdl_moondream2_2025_06_21",
+        "state": "AVAILABLE",
+        "capabilities": [
+          "vision"
+        ]
+      },
+      {
+        "id": "mdl_bge_reranker_v2_m3",
+        "state": "AVAILABLE",
+        "capabilities": [
+          "reranking"
+        ]
+      },
+      {
+        "id": "mdl_paddleocr_ppocrv5",
+        "state": "AVAILABLE",
+        "capabilities": [
+          "ocr"
+        ]
+      }
+    ],
+    "available_capabilities": [
+      "chat",
+      "classification",
+      "embeddings",
+      "information_extraction",
+      "long_context",
+      "ocr",
+      "reasoning",
+      "reranking",
+      "summarisation",
+      "text_generation",
+      "translation",
+      "vision"
+    ]
+  }
+}

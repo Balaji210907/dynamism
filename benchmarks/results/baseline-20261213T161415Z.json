@@ -1,0 +1,97 @@
+{
+  "mode": "in-process (FastAPI TestClient)",
+  "samples": [
+    {
+      "name": "GET /health",
+      "count": 30,
+      "p50_ms": 368.74,
+      "p95_ms": 390.11,
+      "min_ms": 357.4,
+      "max_ms": 488.15
+    },
+    {
+      "name": "POST /projects",
+      "count": 20,
+      "p50_ms": 8.58,
+      "p95_ms": 9.69,
+      "min_ms": 7.96,
+      "max_ms": 19.83
+    },
+    {
+      "name": "GET /projects (20 rows)",
+      "count": 30,
+      "p50_ms": 7.21,
+      "p95_ms": 7.66,
+      "min_ms": 6.75,
+      "max_ms": 9.66
+    },
+    {
+      "name": "POST /tasks (prompt input)",
+      "count": 15,
+      "p50_ms": 13.0,
+      "p95_ms": 21.8,
+      "min_ms": 12.29,
+      "max_ms": 36.98
+    },
+    {
+      "name": "POST /uploads (293 KiB)",
+      "count": 5,
+      "p50_ms": 13.83,
+      "p95_ms": 36.21,
+      "min_ms": 12.5,
+      "max_ms": 41.7
+    },
+    {
+      "name": "POST assistant message (mock provider)",
+      "count": 10,
+      "p50_ms": 11.99,
+      "p95_ms": 16.72,
+      "min_ms": 11.17,
+      "max_ms": 20.38
+    }
+  ],
+  "notes": [
+    "Queue insertion (POST /tasks/{id}/start): 16.55 ms",
+    "Worker turn (prepare job, 3 stages + events): 30.96 ms",
+    "SSE replay of a completed task until terminal event: 13.73 ms"
+  ],
+  "stage_metrics": {
+    "job.run": {
+      "count": 1,
+      "p50_ms": 17.87,
+      "p95_ms": 17.87,
+      "max_ms": 17.87,
+      "error_rate": 0.0
+    },
+    "job.task_prepare.plan": {
+      "count": 1,
+      "p50_ms": 0.08,
+      "p95_ms": 0.08,
+      "max_ms": 0.08,
+      "error_rate": 0.0
+    },
+    "job.task_prepare.storage_check": {
+      "count": 1,
+      "p50_ms": 0.56,
+      "p95_ms": 0.56,
+      "max_ms": 0.56,
+      "error_rate": 0.0
+    },
+    "job.task_prepare.validate_inputs": {
+      "count": 1,
+      "p50_ms": 0.71,
+      "p95_ms": 0.71,
+      "max_ms": 0.71,
+      "error_rate": 0.0
+    }
+  },
+  "python_traced_memory": {
+    "current_mb": 3.92,
+    "peak_mb": 5.09
+  },
+  "limitations": [
+    "In-process timing excludes real network latency but includes the full ASGI stack.",
+    "tracemalloc measures Python allocations only, not RSS or VRAM.",
+    "The mock assistant provider does no inference; Phase 06 must re-baseline."
+  ]
+}

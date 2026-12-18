@@ -1,0 +1,127 @@
+{
+  "generated_at": "2026-12-17T08:01:12Z",
+  "project_id": "prj_01MA1G9ZNCRXAGB9Z780YGGMJN",
+  "task_id": "tsk_01MA1G9ZQB0GS0GJX82N8G0E3Q",
+  "understand_queue": "QUEUED",
+  "understanding": {
+    "observation_count": 11,
+    "by_type": {
+      "document_structure": 1,
+      "document_summary": 1,
+      "ocr_text": 7,
+      "page_ocr_text": 1,
+      "document_figure": 1
+    },
+    "by_modality": {
+      "document": 11
+    },
+    "job_status": "SUCCEEDED",
+    "ocr_models": [
+      "paddleocr-ppocrv6"
+    ],
+    "ocr_text_sample": "SCANNED REPORT 2026"
+  },
+  "transformation_id": "trq_01MA1GARZBV97VQA98FSXM51BY",
+  "transformation": {
+    "status": "FAILED",
+    "warnings": [],
+    "timings": {
+      "source_resolution_ms": 0.81,
+      "planning_ms": 16.08,
+      "workflow_generation_ms": 125821.88,
+      "content_validation_ms": 0.0,
+      "rendering_ms": 0.0,
+      "artifact_validation_ms": 0.0,
+      "persistence_ms": 0.0,
+      "total_ms": 125852.13
+    },
+    "source_refs": {
+      "source_ids": [
+        "src_01MA1G9ZQB0GS0GJX82N8G0E3S"
+      ],
+      "sources": [
+        {
+          "id": "src_01MA1G9ZQB0GS0GJX82N8G0E3S",
+          "type": "file",
+          "name": "scanned_report_live.pdf"
+        }
+      ],
+      "source_count": 1,
+      "observation_count": 11,
+      "evidence_count": 11
+    },
+    "output_count": 1,
+    "artifact_count": 0,
+    "wall_seconds": 127.2,
+    "outputs": [
+      {
+        "deliverable_id": "writ.technical_report",
+        "status": "FAILED",
+        "validation": {},
+        "warnings": [],
+        "content_version_id": null,
+        "artifacts": []
+      }
+    ]
+  },
+  "approval": {},
+  "downloads": [],
+  "workflow_id": "wf_01MA1GEN3QACK3SBBJG81YT17X",
+  "workflow_initial_status": "AWAITING_APPROVAL",
+  "workflow_execute_http": 200,
+  "workflow": {
+    "status": "PARTIALLY_SUCCEEDED",
+    "approval_state": "APPROVED",
+    "task_counts": {
+      "total": 5,
+      "SUCCEEDED": 3,
+      "FAILED": 1,
+      "BLOCKED": 1
+    },
+    "error_code": null,
+    "error_detail": null,
+    "wall_seconds": 190.7,
+    "tasks": [
+      {
+        "task_key": "t1",
+        "title": "Research and Source Analysis: analyse the sources and extract traceable findings",
+        "status": "SUCCEEDED",
+        "agent_id": "research.source_analysis",
+        "model_id": null,
+        "error_code": null
+      },
+      {
+        "task_key": "t2",
+        "title": "Evidence Analysis: extract and assess claims with supporting evidence",
+        "status": "SUCCEEDED",
+        "agent_id": "evidence.analysis",
+        "model_id": null,
+        "error_code": null
+      },
+      {
+        "task_key": "t3",
+        "title": "Summarisation and Content Organisation: summarise and consolidate the analysis",
+        "status": "SUCCEEDED",
+        "agent_id": "content.summarisation",
+        "model_id": null,
+        "error_code": null
+      },
+      {
+        "task_key": "t4",
+        "title": "Quality and Evidence Review: review quality, contradictions and coverage gaps",
+        "status": "FAILED",
+        "agent_id": "governance.evidence_review",
+        "model_id": null,
+        "error_code": "SCHEMA_VALIDATION_FAILED"
+      },
+      {
+        "task_key": "t5",
+        "title": "Deliverable Content Generation: complete the part of the request this agent covers",
+        "status": "BLOCKED",
+        "agent_id": "content.deliverable_generation",
+        "model_id": null,
+        "error_code": "DEPENDENCY_FAILED"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1917 @@
+{
+ "project_id": "prj_01MA4AWMTEC477V0CC4BH6SEPX",
+ "task_id": "tsk_01MA4AWMTJRSRMHAE8010X0SPJ",
+ "results": [
+  {
+   "deliverable_id": "aud.transcript_cleaned",
+   "formats": [
+    "txt",
+    "srt"
+   ],
+   "status": "GENERATED_WITH_WARNINGS",
+   "wall_seconds": 9.1,
+   "warnings": [
+    "SECURITY_GATE_BLOCKED:srt"
+   ],
+   "error_code": null,
+   "error_detail": null,
+   "outputs": [
+    {
+     "status": "GENERATED_WITH_WARNINGS",
+     "error_code": null,
+     "error_detail": null,
+     "warnings": [
+      "SECURITY_GATE_BLOCKED:srt"
+     ],
+     "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "repairs": null,
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "passed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [
+      {
+       "format": "txt",
+       "status": "GENERATED",
+       "size_bytes": 3752,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      },
+      {
+       "format": "srt",
+       "status": "GENERATED",
+       "size_bytes": 896,
+       "valid": true,
+       "sec": "BLOCKED",
+       "missing": null
+      }
+     ],
+     "downloads": [
+      200,
+      409
+     ]
+    }
+   ]
+  },
+  {
+   "deliverable_id": "sec.architecture_security_review",
+   "formats": [
+    "pdf"
+   ],
+   "status": "GENERATED",
+   "wall_seconds": 20.1,
+   "warnings": [],
+   "error_code": null,
+   "error_detail": null,
+   "outputs": [
+    {
+     "status": "GENERATED",
+     "error_code": null,
+     "error_detail": null,
+     "warnings": [],
+     "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "repairs": null,
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "passed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [
+      {
+       "format": "pdf",
+       "status": "GENERATED",
+       "size_bytes": 11457,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      }
+     ],
+     "downloads": [
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "deliverable_id": "sec.ioc_package",
+   "formats": [
+    "csv",
+    "json",
+    "stix"
+   ],
+   "status": "GENERATED_WITH_WARNINGS",
+   "wall_seconds": 7.1,
+   "warnings": [
+    "SECURITY_GATE_BLOCKED:stix"
+   ],
+   "error_code": null,
+   "error_detail": null,
+   "outputs": [
+    {
+     "status": "GENERATED_WITH_WARNINGS",
+     "error_code": null,
+     "error_detail": null,
+     "warnings": [
+      "SECURITY_GATE_BLOCKED:stix"
+     ],
+     "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "repairs": [
+       "block_shape:data"
+      ],
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "passed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [
+      {
+       "format": "csv",
+       "status": "GENERATED",
+       "size_bytes": 3348,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      },
+      {
+       "format": "json",
+       "status": "GENERATED",
+       "size_bytes": 9204,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      },
+      {
+       "format": "stix",
+       "status": "GENERATED",
+       "size_bytes": 1716,
+       "valid": true,
+       "sec": "BLOCKED",
+       "missing": null
+      }
+     ],
+     "downloads": [
+      200,
+      200,
+      409
+     ]
+    }
+   ]
+  },
+  {
+   "deliverable_id": "edu.answer_key",
+   "formats": [
+    "md",
+    "pdf"
+   ],
+   "status": "GENERATED",
+   "wall_seconds": 15.1,
+   "warnings": [],
+   "error_code": null,
+   "error_detail": null,
+   "outputs": [
+    {
+     "status": "GENERATED",
+     "error_code": null,
+     "error_detail": null,
+     "warnings": [],
+     "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "repairs": [
+       "definition_id_normalised"
+      ],
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "passed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [
+      {
+       "format": "md",
+       "status": "GENERATED",
+       "size_bytes": 4258,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      },
+      {
+       "format": "pdf",
+       "status": "GENERATED",
+       "size_bytes": 8024,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      }
+     ],
+     "downloads": [
+      200,
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "deliverable_id": "edu.slide_deck_training",
+   "formats": [
+    "pptx",
+    "pdf"
+   ],
+   "status": "FAILED",
+   "wall_seconds": 39.2,
+   "warnings": [],
+   "error_code": "CONTENT_VALIDATION_FAILED",
+   "error_detail": "Required section 'findings' is missing.",
+   "outputs": [
+    {
+     "status": "FAILED",
+     "error_code": "CONTENT_VALIDATION_FAILED",
+     "error_detail": "Required section 'findings' is missing.",
+     "warnings": [],
+     "validation": {
+      "valid": false,
+      "errors": [
+       {
+        "code": "REQUIRED_SECTION_MISSING",
+        "section": "findings",
+        "message": "Required section 'findings' is missing."
+       },
+       {
+        "code": "REQUIRED_SECTION_MISSING",
+        "section": "next_steps",
+        "message": "Required section 'next_steps' is missing."
+       }
+      ],
+      "warnings": [],
+      "repairs": null,
+      "checks": {
+       "schema": "passed",
+       "required_sections": "failed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "passed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [],
+     "downloads": []
+    }
+   ]
+  },
+  {
+   "deliverable_id": "int.automation_script",
+   "formats": [
+    "py",
+    "sh"
+   ],
+   "status": "FAILED",
+   "wall_seconds": 12.1,
+   "warnings": [],
+   "error_code": "CONTENT_VALIDATION_FAILED",
+   "error_detail": "Number '20260110' does not appear in the cited evidence text.",
+   "outputs": [
+    {
+     "status": "FAILED",
+     "error_code": "CONTENT_VALIDATION_FAILED",
+     "error_detail": "Number '20260110' does not appear in the cited evidence text.",
+     "warnings": [],
+     "validation": {
+      "valid": false,
+      "errors": [
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "script",
+        "message": "Number '20260110' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "script",
+        "message": "Number '20260315' does not appear in the cited evidence text."
+       }
+      ],
+      "warnings": [],
+      "repairs": null,
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "failed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [],
+     "downloads": []
+    }
+   ]
+  },
+  {
+   "deliverable_id": "int.api_contract",
+   "formats": [
+    "yaml",
+    "json"
+   ],
+   "status": "GENERATED",
+   "wall_seconds": 15.1,
+   "warnings": [],
+   "error_code": null,
+   "error_detail": null,
+   "outputs": [
+    {
+     "status": "GENERATED",
+     "error_code": null,
+     "error_detail": null,
+     "warnings": [],
+     "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "repairs": null,
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "passed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [
+      {
+       "format": "yaml",
+       "status": "GENERATED",
+       "size_bytes": 12114,
+       "valid": true,
+       "sec": "NEEDS_REVIEW",
+       "missing": null
+      },
+      {
+       "format": "json",
+       "status": "GENERATED",
+       "size_bytes": 15466,
+       "valid": true,
+       "sec": "NEEDS_REVIEW",
+       "missing": null
+      }
+     ],
+     "downloads": [
+      200,
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "deliverable_id": "int.data_model_spec",
+   "formats": [
+    "sql",
+    "md"
+   ],
+   "status": "GENERATED_WITH_WARNINGS",
+   "wall_seconds": 9.1,
+   "warnings": [
+    "SECURITY_GATE_BLOCKED:sql"
+   ],
+   "error_code": null,
+   "error_detail": null,
+   "outputs": [
+    {
+     "status": "GENERATED_WITH_WARNINGS",
+     "error_code": null,
+     "error_detail": null,
+     "warnings": [
+      "SECURITY_GATE_BLOCKED:sql"
+     ],
+     "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "repairs": null,
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "passed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [
+      {
+       "format": "sql",
+       "status": "GENERATED",
+       "size_bytes": 1462,
+       "valid": true,
+       "sec": "BLOCKED",
+       "missing": null
+      },
+      {
+       "format": "md",
+       "status": "GENERATED",
+       "size_bytes": 3961,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      }
+     ],
+     "downloads": [
+      409,
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "deliverable_id": "int.notebook",
+   "formats": [
+    "ipynb"
+   ],
+   "status": "GENERATED_WITH_WARNINGS",
+   "wall_seconds": 10.1,
+   "warnings": [
+    "SECURITY_GATE_BLOCKED:ipynb"
+   ],
+   "error_code": null,
+   "error_detail": null,
+   "outputs": [
+    {
+     "status": "GENERATED_WITH_WARNINGS",
+     "error_code": null,
+     "error_detail": null,
+     "warnings": [
+      "SECURITY_GATE_BLOCKED:ipynb"
+     ],
+     "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "repairs": [
+       "definition_id_normalised"
+      ],
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "passed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [
+      {
+       "format": "ipynb",
+       "status": "GENERATED",
+       "size_bytes": 1768,
+       "valid": true,
+       "sec": "BLOCKED",
+       "missing": null
+      }
+     ],
+     "downloads": [
+      409
+     ]
+    }
+   ]
+  },
+  {
+   "deliverable_id": "int.interactive_report",
+   "formats": [
+    "html",
+    "zip"
+   ],
+   "status": "GENERATED_WITH_WARNINGS",
+   "wall_seconds": 10.1,
+   "warnings": [
+    "SECURITY_GATE_BLOCKED:zip"
+   ],
+   "error_code": null,
+   "error_detail": null,
+   "outputs": [
+    {
+     "status": "GENERATED_WITH_WARNINGS",
+     "error_code": null,
+     "error_detail": null,
+     "warnings": [
+      "SECURITY_GATE_BLOCKED:zip"
+     ],
+     "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "repairs": null,
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "passed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [
+      {
+       "format": "html",
+       "status": "GENERATED",
+       "size_bytes": 5441,
+       "valid": true,
+       "sec": "NEEDS_REVIEW",
+       "missing": null
+      },
+      {
+       "format": "zip",
+       "status": "GENERATED",
+       "size_bytes": 3721,
+       "valid": true,
+       "sec": "BLOCKED",
+       "missing": null
+      }
+     ],
+     "downloads": [
+      200,
+      409
+     ]
+    }
+   ]
+  },
+  {
+   "deliverable_id": "loc.accessible_pdf",
+   "formats": [
+    "pdf"
+   ],
+   "status": "GENERATED",
+   "wall_seconds": 14.1,
+   "warnings": [],
+   "error_code": null,
+   "error_detail": null,
+   "outputs": [
+    {
+     "status": "GENERATED",
+     "error_code": null,
+     "error_detail": null,
+     "warnings": [],
+     "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "repairs": [
+       "definition_id_normalised"
+      ],
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "passed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [
+      {
+       "format": "pdf",
+       "status": "GENERATED",
+       "size_bytes": 9128,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      }
+     ],
+     "downloads": [
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "deliverable_id": "loc.screen_reader_script",
+   "formats": [
+    "txt"
+   ],
+   "status": "GENERATED",
+   "wall_seconds": 9.1,
+   "warnings": [],
+   "error_code": null,
+   "error_detail": null,
+   "outputs": [
+    {
+     "status": "GENERATED",
+     "error_code": null,
+     "error_detail": null,
+     "warnings": [],
+     "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "repairs": null,
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "passed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [
+      {
+       "format": "txt",
+       "status": "GENERATED",
+       "size_bytes": 3694,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      }
+     ],
+     "downloads": [
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "deliverable_id": "loc.localised_slides",
+   "formats": [
+    "pptx",
+    "pdf"
+   ],
+   "status": "FAILED",
+   "wall_seconds": 37.2,
+   "warnings": [
+    "UNKNOWN_EVIDENCE_REFERENCE_REMOVED",
+    "EXECUTION_PARTIAL",
+    "AGENT_PARTIAL"
+   ],
+   "error_code": "CONTENT_VALIDATION_FAILED",
+   "error_detail": "Required section 'recommendations' is missing.",
+   "outputs": [
+    {
+     "status": "FAILED",
+     "error_code": "CONTENT_VALIDATION_FAILED",
+     "error_detail": "Required section 'recommendations' is missing.",
+     "warnings": [
+      "UNKNOWN_EVIDENCE_REFERENCE_REMOVED",
+      "EXECUTION_PARTIAL",
+      "AGENT_PARTIAL"
+     ],
+     "validation": {
+      "valid": false,
+      "errors": [
+       {
+        "code": "REQUIRED_SECTION_MISSING",
+        "section": "recommendations",
+        "message": "Required section 'recommendations' is missing."
+       },
+       {
+        "code": "REQUIRED_SECTION_MISSING",
+        "section": "next_steps",
+        "message": "Required section 'next_steps' is missing."
+       }
+      ],
+      "warnings": [],
+      "repairs": null,
+      "checks": {
+       "schema": "passed",
+       "required_sections": "failed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "passed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [],
+     "downloads": []
+    }
+   ]
+  },
+  {
+   "deliverable_id": "loc.caption_pack",
+   "formats": [
+    "srt",
+    "vtt"
+   ],
+   "status": "GENERATED_WITH_WARNINGS",
+   "wall_seconds": 14.1,
+   "warnings": [
+    "SECURITY_GATE_BLOCKED:srt",
+    "SECURITY_GATE_BLOCKED:vtt"
+   ],
+   "error_code": null,
+   "error_detail": null,
+   "outputs": [
+    {
+     "status": "GENERATED_WITH_WARNINGS",
+     "error_code": null,
+     "error_detail": null,
+     "warnings": [
+      "SECURITY_GATE_BLOCKED:srt",
+      "SECURITY_GATE_BLOCKED:vtt"
+     ],
+     "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "repairs": [
+       "definition_id_normalised"
+      ],
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "passed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [
+      {
+       "format": "srt",
+       "status": "GENERATED",
+       "size_bytes": 2139,
+       "valid": true,
+       "sec": "BLOCKED",
+       "missing": null
+      },
+      {
+       "format": "vtt",
+       "status": "GENERATED",
+       "size_bytes": 2078,
+       "valid": true,
+       "sec": "BLOCKED",
+       "missing": null
+      }
+     ],
+     "downloads": [
+      409,
+      409
+     ]
+    }
+   ]
+  },
+  {
+   "deliverable_id": "ops.checklist",
+   "formats": [
+    "md",
+    "pdf"
+   ],
+   "status": "GENERATED",
+   "wall_seconds": 11.1,
+   "warnings": [],
+   "error_code": null,
+   "error_detail": null,
+   "outputs": [
+    {
+     "status": "GENERATED",
+     "error_code": null,
+     "error_detail": null,
+     "warnings": [],
+     "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "repairs": [
+       "definition_id_normalised"
+      ],
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "passed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [
+      {
+       "format": "md",
+       "status": "GENERATED",
+       "size_bytes": 2208,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      },
+      {
+       "format": "pdf",
+       "status": "GENERATED",
+       "size_bytes": 4559,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      }
+     ],
+     "downloads": [
+      200,
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "deliverable_id": "ops.change_request",
+   "formats": [
+    "md",
+    "docx"
+   ],
+   "status": "GENERATED",
+   "wall_seconds": 14.1,
+   "warnings": [],
+   "error_code": null,
+   "error_detail": null,
+   "outputs": [
+    {
+     "status": "GENERATED",
+     "error_code": null,
+     "error_detail": null,
+     "warnings": [],
+     "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "repairs": null,
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "passed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [
+      {
+       "format": "md",
+       "status": "GENERATED",
+       "size_bytes": 4971,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      },
+      {
+       "format": "docx",
+       "status": "GENERATED",
+       "size_bytes": 37747,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      }
+     ],
+     "downloads": [
+      200,
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "deliverable_id": "ops.escalation_matrix",
+   "formats": [
+    "xlsx",
+    "pdf"
+   ],
+   "status": "FAILED",
+   "wall_seconds": 12.1,
+   "warnings": [],
+   "error_code": "CONTENT_VALIDATION_FAILED",
+   "error_detail": "Number '11' does not appear in the cited evidence text.",
+   "outputs": [
+    {
+     "status": "FAILED",
+     "error_code": "CONTENT_VALIDATION_FAILED",
+     "error_detail": "Number '11' does not appear in the cited evidence text.",
+     "warnings": [],
+     "validation": {
+      "valid": false,
+      "errors": [
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '11' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '11' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '13' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '14' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '16' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '17' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '11' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '13' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '14' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '16' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '17' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '11' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '13' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '14' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '16' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '17' does not appear in the cited evidence text."
+       }
+      ],
+      "warnings": [],
+      "repairs": null,
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "failed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [],
+     "downloads": []
+    }
+   ]
+  },
+  {
+   "deliverable_id": "ops.workflow_diagram",
+   "formats": [
+    "svg",
+    "png"
+   ],
+   "status": "GENERATED_WITH_WARNINGS",
+   "wall_seconds": 7.1,
+   "warnings": [
+    "ARTIFACT_VALIDATION_FAILED:svg",
+    "SECURITY_GATE_INCOMPLETE:png"
+   ],
+   "error_code": null,
+   "error_detail": null,
+   "outputs": [
+    {
+     "status": "PARTIALLY_GENERATED",
+     "error_code": "ARTIFACT_VALIDATION_FAILED",
+     "error_detail": "Rendered file did not pass validation: ['evd_01MA4AWNTP4BWTKGWRHVZ1M92N', 'evd_01MA4AWNTP4BWTKGWRHVZ1M92R', 'evd_01MA4AWNTQDVH4EV4Z6AYZHWEW']",
+     "warnings": [
+      "ARTIFACT_VALIDATION_FAILED:svg",
+      "SECURITY_GATE_INCOMPLETE:png"
+     ],
+     "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "repairs": null,
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "passed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [
+      {
+       "format": "png",
+       "status": "GENERATED",
+       "size_bytes": 23090,
+       "valid": true,
+       "sec": "INCOMPLETE",
+       "missing": null
+      }
+     ],
+     "downloads": [
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "deliverable_id": "pres.slide_outline",
+   "formats": [
+    "md",
+    "json"
+   ],
+   "status": "GENERATED_WITH_WARNINGS",
+   "wall_seconds": 16.1,
+   "warnings": [
+    "DUPLICATE_CONTENT"
+   ],
+   "error_code": null,
+   "error_detail": null,
+   "outputs": [
+    {
+     "status": "GENERATED_WITH_WARNINGS",
+     "error_code": null,
+     "error_detail": null,
+     "warnings": [
+      "DUPLICATE_CONTENT"
+     ],
+     "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [
+       "DUPLICATE_CONTENT"
+      ],
+      "repairs": null,
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "passed",
+       "language": "passed",
+       "duplicates": "warning"
+      }
+     },
+     "artifacts": [
+      {
+       "format": "md",
+       "status": "GENERATED",
+       "size_bytes": 4777,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      },
+      {
+       "format": "json",
+       "status": "GENERATED",
+       "size_bytes": 15145,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      }
+     ],
+     "downloads": [
+      200,
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "deliverable_id": "pres.board_deck",
+   "formats": [
+    "pptx",
+    "pdf"
+   ],
+   "status": "FAILED",
+   "wall_seconds": 23.1,
+   "warnings": [],
+   "error_code": "CONTENT_VALIDATION_FAILED",
+   "error_detail": "Number '86' does not appear in the cited evidence text.",
+   "outputs": [
+    {
+     "status": "FAILED",
+     "error_code": "CONTENT_VALIDATION_FAILED",
+     "error_detail": "Number '86' does not appear in the cited evidence text.",
+     "warnings": [],
+     "validation": {
+      "valid": false,
+      "errors": [
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "next_steps",
+        "message": "Number '86' does not appear in the cited evidence text."
+       }
+      ],
+      "warnings": [],
+      "repairs": null,
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "failed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [],
+     "downloads": []
+    }
+   ]
+  },
+  {
+   "deliverable_id": "soc.blog_post",
+   "formats": [
+    "md",
+    "html"
+   ],
+   "status": "GENERATED",
+   "wall_seconds": 13.1,
+   "warnings": [],
+   "error_code": null,
+   "error_detail": null,
+   "outputs": [
+    {
+     "status": "GENERATED",
+     "error_code": null,
+     "error_detail": null,
+     "warnings": [],
+     "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "repairs": null,
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "passed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [
+      {
+       "format": "md",
+       "status": "GENERATED",
+       "size_bytes": 4141,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      },
+      {
+       "format": "html",
+       "status": "GENERATED",
+       "size_bytes": 5212,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      }
+     ],
+     "downloads": [
+      200,
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "deliverable_id": "soc.social_calendar",
+   "formats": [
+    "csv",
+    "xlsx"
+   ],
+   "status": "GENERATED",
+   "wall_seconds": 8.1,
+   "warnings": [],
+   "error_code": null,
+   "error_detail": null,
+   "outputs": [
+    {
+     "status": "GENERATED",
+     "error_code": null,
+     "error_detail": null,
+     "warnings": [],
+     "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "repairs": null,
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "passed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [
+      {
+       "format": "csv",
+       "status": "GENERATED",
+       "size_bytes": 3604,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      },
+      {
+       "format": "xlsx",
+       "status": "GENERATED",
+       "size_bytes": 6865,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      }
+     ],
+     "downloads": [
+      200,
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "deliverable_id": "dat.claim_ledger",
+   "formats": [
+    "csv",
+    "json"
+   ],
+   "status": "FAILED",
+   "wall_seconds": 10.1,
+   "warnings": [],
+   "error_code": "CONTENT_VALIDATION_FAILED",
+   "error_detail": "Number '11' does not appear in the cited evidence text.",
+   "outputs": [
+    {
+     "status": "FAILED",
+     "error_code": "CONTENT_VALIDATION_FAILED",
+     "error_detail": "Number '11' does not appear in the cited evidence text.",
+     "warnings": [],
+     "validation": {
+      "valid": false,
+      "errors": [
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '11' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '11' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '11' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '13' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '14' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '16' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '17' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '11' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '13' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '14' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '16' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '17' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '11' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '13' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '14' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '16' does not appear in the cited evidence text."
+       },
+       {
+        "code": "NUMBER_NOT_IN_SOURCE",
+        "section": "data",
+        "message": "Number '17' does not appear in the cited evidence text."
+       }
+      ],
+      "warnings": [],
+      "repairs": null,
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "failed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [],
+     "downloads": []
+    }
+   ]
+  },
+  {
+   "deliverable_id": "dat.xml_export",
+   "formats": [
+    "xml"
+   ],
+   "status": "GENERATED",
+   "wall_seconds": 8.1,
+   "warnings": [],
+   "error_code": null,
+   "error_detail": null,
+   "outputs": [
+    {
+     "status": "GENERATED",
+     "error_code": null,
+     "error_detail": null,
+     "warnings": [],
+     "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "repairs": [
+       "block_shape:data"
+      ],
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "passed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [
+      {
+       "format": "xml",
+       "status": "GENERATED",
+       "size_bytes": 1291,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      }
+     ],
+     "downloads": [
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "deliverable_id": "vid.script",
+   "formats": [
+    "md"
+   ],
+   "status": "GENERATED",
+   "wall_seconds": 11.1,
+   "warnings": [],
+   "error_code": null,
+   "error_detail": null,
+   "outputs": [
+    {
+     "status": "GENERATED",
+     "error_code": null,
+     "error_detail": null,
+     "warnings": [],
+     "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "repairs": [
+       "definition_id_normalised"
+      ],
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "passed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [
+      {
+       "format": "md",
+       "status": "GENERATED",
+       "size_bytes": 4757,
+       "valid": true,
+       "sec": "NEEDS_REVIEW",
+       "missing": null
+      }
+     ],
+     "downloads": [
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "deliverable_id": "vid.thumbnail",
+   "formats": [
+    "png",
+    "jpeg"
+   ],
+   "status": "GENERATED_WITH_WARNINGS",
+   "wall_seconds": 14.1,
+   "warnings": [
+    "SECURITY_GATE_INCOMPLETE:png",
+    "SECURITY_GATE_INCOMPLETE:jpeg"
+   ],
+   "error_code": null,
+   "error_detail": null,
+   "outputs": [
+    {
+     "status": "GENERATED_WITH_WARNINGS",
+     "error_code": null,
+     "error_detail": null,
+     "warnings": [
+      "SECURITY_GATE_INCOMPLETE:png",
+      "SECURITY_GATE_INCOMPLETE:jpeg"
+     ],
+     "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "repairs": [
+       "definition_id_normalised",
+       "block_shape:script"
+      ],
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "passed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [
+      {
+       "format": "png",
+       "status": "GENERATED",
+       "size_bytes": 36840,
+       "valid": true,
+       "sec": "INCOMPLETE",
+       "missing": null
+      },
+      {
+       "format": "jpeg",
+       "status": "GENERATED",
+       "size_bytes": 49693,
+       "valid": true,
+       "sec": "INCOMPLETE",
+       "missing": null
+      }
+     ],
+     "downloads": [
+      200,
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "deliverable_id": "vis.architecture_diagram",
+   "formats": [
+    "svg",
+    "png"
+   ],
+   "status": "GENERATED_WITH_WARNINGS",
+   "wall_seconds": 7.1,
+   "warnings": [
+    "ARTIFACT_VALIDATION_FAILED:svg",
+    "SECURITY_GATE_INCOMPLETE:png"
+   ],
+   "error_code": null,
+   "error_detail": null,
+   "outputs": [
+    {
+     "status": "PARTIALLY_GENERATED",
+     "error_code": "ARTIFACT_VALIDATION_FAILED",
+     "error_detail": "Rendered file did not pass validation: ['evd_01MA4AWNTP4BWTKGWRHVZ1M92N', 'evd_01MA4AWNTQDVH4EV4Z6AYZHWEZ', 'evd_01MA4AWNTQDVH4EV4Z6AYZHWF2']",
+     "warnings": [
+      "ARTIFACT_VALIDATION_FAILED:svg",
+      "SECURITY_GATE_INCOMPLETE:png"
+     ],
+     "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "repairs": null,
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "passed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [
+      {
+       "format": "png",
+       "status": "GENERATED",
+       "size_bytes": 22163,
+       "valid": true,
+       "sec": "INCOMPLETE",
+       "missing": null
+      }
+     ],
+     "downloads": [
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "deliverable_id": "writ.abstract",
+   "formats": [
+    "txt",
+    "md"
+   ],
+   "status": "GENERATED",
+   "wall_seconds": 13.1,
+   "warnings": [],
+   "error_code": null,
+   "error_detail": null,
+   "outputs": [
+    {
+     "status": "GENERATED",
+     "error_code": null,
+     "error_detail": null,
+     "warnings": [],
+     "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "repairs": [
+       "definition_id_normalised"
+      ],
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "passed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [
+      {
+       "format": "txt",
+       "status": "GENERATED",
+       "size_bytes": 4692,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      },
+      {
+       "format": "md",
+       "status": "GENERATED",
+       "size_bytes": 4704,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      }
+     ],
+     "downloads": [
+      200,
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "deliverable_id": "writ.business_case",
+   "formats": [
+    "pdf",
+    "docx",
+    "xlsx"
+   ],
+   "status": "GENERATED",
+   "wall_seconds": 14.1,
+   "warnings": [],
+   "error_code": null,
+   "error_detail": null,
+   "outputs": [
+    {
+     "status": "GENERATED",
+     "error_code": null,
+     "error_detail": null,
+     "warnings": [],
+     "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "repairs": null,
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "passed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [
+      {
+       "format": "pdf",
+       "status": "GENERATED",
+       "size_bytes": 7878,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      },
+      {
+       "format": "docx",
+       "status": "GENERATED",
+       "size_bytes": 37517,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      },
+      {
+       "format": "xlsx",
+       "status": "GENERATED",
+       "size_bytes": 6514,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      }
+     ],
+     "downloads": [
+      200,
+      200,
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "deliverable_id": "writ.executive_brief",
+   "formats": [
+    "md",
+    "pdf",
+    "docx"
+   ],
+   "status": "GENERATED",
+   "wall_seconds": 14.1,
+   "warnings": [],
+   "error_code": null,
+   "error_detail": null,
+   "outputs": [
+    {
+     "status": "GENERATED",
+     "error_code": null,
+     "error_detail": null,
+     "warnings": [],
+     "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "repairs": null,
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "passed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [
+      {
+       "format": "md",
+       "status": "GENERATED",
+       "size_bytes": 4564,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      },
+      {
+       "format": "pdf",
+       "status": "GENERATED",
+       "size_bytes": 8449,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      },
+      {
+       "format": "docx",
+       "status": "GENERATED",
+       "size_bytes": 37531,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      }
+     ],
+     "downloads": [
+      200,
+      200,
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "deliverable_id": "writ.comparison_matrix",
+   "formats": [
+    "xlsx",
+    "pdf"
+   ],
+   "status": "GENERATED",
+   "wall_seconds": 7.1,
+   "warnings": [],
+   "error_code": null,
+   "error_detail": null,
+   "outputs": [
+    {
+     "status": "GENERATED",
+     "error_code": null,
+     "error_detail": null,
+     "warnings": [],
+     "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "repairs": [
+       "block_shape:data"
+      ],
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "passed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [
+      {
+       "format": "xlsx",
+       "status": "GENERATED",
+       "size_bytes": 5773,
+       "valid": true,
+       "sec": "NEEDS_REVIEW",
+       "missing": null
+      },
+      {
+       "format": "pdf",
+       "status": "GENERATED",
+       "size_bytes": 3221,
+       "valid": true,
+       "sec": "NEEDS_REVIEW",
+       "missing": null
+      }
+     ],
+     "downloads": [
+      200,
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "deliverable_id": "pres.technical_briefing",
+   "formats": [
+    "pptx",
+    "pdf"
+   ],
+   "status": "GENERATED",
+   "wall_seconds": 19.1,
+   "warnings": [],
+   "error_code": null,
+   "error_detail": null,
+   "outputs": [
+    {
+     "status": "GENERATED",
+     "error_code": null,
+     "error_detail": null,
+     "warnings": [],
+     "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "repairs": null,
+      "checks": {
+       "schema": "passed",
+       "required_sections": "passed",
+       "evidence_linkage": "passed",
+       "numbers_preserved": "passed",
+       "language": "passed",
+       "duplicates": "passed"
+      }
+     },
+     "artifacts": [
+      {
+       "format": "pptx",
+       "status": "GENERATED",
+       "size_bytes": 34459,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      },
+      {
+       "format": "pdf",
+       "status": "GENERATED",
+       "size_bytes": 8309,
+       "valid": true,
+       "sec": "PASS",
+       "missing": null
+      }
+     ],
+     "downloads": [
+      200,
+      200
+     ]
+    }
+   ]
+  }
+ ]
+}

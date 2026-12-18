@@ -1,0 +1,238 @@
+{
+  "generated_at": "2026-12-16T12:35:35Z",
+  "dataset": "benchmarks/workloads/phase12 (13 synthetic files, manifest.json)",
+  "router_for_generation": "labelled deterministic test router (is_mock=True)",
+  "scenarios_total": 25,
+  "scenarios_passed": 17,
+  "scenarios_failed": 8,
+  "scenarios": [
+    {
+      "id": 1,
+      "scenario": "Upload a document and create a transformation",
+      "status": "FAIL",
+      "evidence": "AssertionError: {\"id\": \"trq_01M9ZDKGYBH52M94GENXX3ZG38\", \"transformation_id\": \"trq_01M9ZDKGYBH52M94GENXX3ZG38\", \"project_id\": \"prj_01M9ZDKGMDSTZ7A1B7GX5W0GK7\", \"task_id\": \"tsk_01M9ZDKGPFBP2X7NEEDY2DTZHJ\", \"conversation_id\": null, \"workflow_id\": \"wf_01M9ZDKGYQWGJY7MG49Q8TXG1K\", \"workflow_status\": \"SUCCEEDED\", \"request_text\": \"Prepare the deliverable for human review.\", \"config\": {\"audience\": \"EXECUTIVES\", \"tone\": \"formal\", \"language\": \"en\", \"detail_level\": \"standard\", \"objective\": \"inform\", \"style\": \"neutral\"}, \"deliverable_ids\": [\"writ.executive_brief\"], \"formats\": {\"writ.executive_brief\": [\"md\"]}, \"status\": \"FAILED\", \"timeline\": [{\"status\": \"CREATED\", \"at\": \"2026-12-16T12:35:30.381201Z\"}, {\"status\": \"SOURCE_RESOLUTION\", \"at\": \"2026-12-16T12:35:30.381201Z\"}, {\"status\": \"PLANNING\", \"at\": \"2026-12-16T12:35:30.387712Z\"}, {\"status\": \"GENERATING\", \"at\": \"2026-12-16T12:35:30.415312Z\"}, {\"status\": \"CONTENT_VALIDATION\", \"at\": \"2026-12-16T12:35:30.527657Z\"}, {\"status\": \"FAILED\", \"at\": \"2026-12-16T12:35:30.527657Z\"}], \"timings\": {\"source_resolution_ms\": 1.97, \"planning_ms\": 13.93, \"workflow_generation_ms\": 97.34, \"content_validation_ms\": 0.19, \"rendering_ms\": 0.0, \"artifact_validation_ms\": 0.0, \"persistence_ms\": 0.0, \"total_ms\": 133.38}, \"warnings\": [\"DUPLICATE_CONTENT\", \"MOCK_RUNTIME_USED\"], \"source_refs\": {\"source_ids\": [\"src_01M9ZDKGPX09YFXFC5V3H27QJZ\"], \"sources\": [{\"id\": \"src_01M9ZDKGPX09YFXFC5V3H27QJZ\", \"type\": \"file\", \"name\": \"technical_report.docx\"}], \"source_count\": 1, \"observation_count\": 10",
+      "detail": null
+    },
+    {
+      "id": 2,
+      "scenario": "Submit a URL and create a transformation",
+      "status": "FAIL",
+      "evidence": "AssertionError: {\"id\": \"trq_01M9ZDKH836J8Z5ZT5T0QW709R\", \"transformation_id\": \"trq_01M9ZDKH836J8Z5ZT5T0QW709R\", \"project_id\": \"prj_01M9ZDKH3G8T5H0VXFHNKR6ZP2\", \"task_id\": \"tsk_01M9ZDKH3NSKQ22P9JNR104Z7Z\", \"conversation_id\": null, \"workflow_id\": \"wf_01M9ZDKH84ZMES4BE2ZJX0FMN6\", \"workflow_status\": \"SUCCEEDED\", \"request_text\": \"Prepare the deliverable for human review.\", \"config\": {\"audience\": \"EXECUTIVES\", \"tone\": \"formal\", \"language\": \"en\", \"detail_level\": \"standard\", \"objective\": \"inform\", \"style\": \"neutral\"}, \"deliverable_ids\": [\"writ.executive_brief\"], \"formats\": {\"writ.executive_brief\": [\"md\"]}, \"status\": \"FAILED\", \"timeline\": [{\"status\": \"CREATED\", \"at\": \"2026-12-16T12:35:30.692220Z\"}, {\"status\": \"SOURCE_RESOLUTION\", \"at\": \"2026-12-16T12:35:30.692220Z\"}, {\"status\": \"PLANNING\", \"at\": \"2026-12-16T12:35:30.692220Z\"}, {\"status\": \"GENERATING\", \"at\": \"2026-12-16T12:35:30.711130Z\"}, {\"status\": \"CONTENT_VALIDATION\", \"at\": \"2026-12-16T12:35:30.803067Z\"}, {\"status\": \"FAILED\", \"at\": \"2026-12-16T12:35:30.803067Z\"}], \"timings\": {\"source_resolution_ms\": 0.92, \"planning_ms\": 6.94, \"workflow_generation_ms\": 81.16, \"content_validation_ms\": 0.09, \"rendering_ms\": 0.0, \"artifact_validation_ms\": 0.0, \"persistence_ms\": 0.0, \"total_ms\": 105.5}, \"warnings\": [\"DUPLICATE_CONTENT\", \"MOCK_RUNTIME_USED\"], \"source_refs\": {\"source_ids\": [\"src_01M9ZDKH3NSKQ22P9JNR104Z81\"], \"sources\": [{\"id\": \"src_01M9ZDKH3NSKQ22P9JNR104Z81\", \"type\": \"url\", \"name\": \"http://127.0.0.1:51868/simple_document.txt\"}], \"source_count\": 1, \"obse",
+      "detail": null
+    },
+    {
+      "id": 3,
+      "scenario": "Enter manual text and generate a deliverable",
+      "status": "FAIL",
+      "evidence": "AssertionError: {\"id\": \"trq_01M9ZDKHF5MVGYBY1G98526CCH\", \"transformation_id\": \"trq_01M9ZDKHF5MVGYBY1G98526CCH\", \"project_id\": \"prj_01M9ZDKHCBBCHBG56F9Q86NMP8\", \"task_id\": \"tsk_01M9ZDKHCGT0RGXR9W42R6315W\", \"conversation_id\": null, \"workflow_id\": \"wf_01M9ZDKHF7R65P3TXYKPG9S5BQ\", \"workflow_status\": \"SUCCEEDED\", \"request_text\": \"Prepare the deliverable for human review.\", \"config\": {\"audience\": \"EXECUTIVES\", \"tone\": \"formal\", \"language\": \"en\", \"detail_level\": \"standard\", \"objective\": \"inform\", \"style\": \"neutral\"}, \"deliverable_ids\": [\"writ.executive_brief\"], \"formats\": {\"writ.executive_brief\": [\"md\"]}, \"status\": \"FAILED\", \"timeline\": [{\"status\": \"CREATED\", \"at\": \"2026-12-16T12:35:30.917904Z\"}, {\"status\": \"SOURCE_RESOLUTION\", \"at\": \"2026-12-16T12:35:30.917904Z\"}, {\"status\": \"PLANNING\", \"at\": \"2026-12-16T12:35:30.919660Z\"}, {\"status\": \"GENERATING\", \"at\": \"2026-12-16T12:35:30.930859Z\"}, {\"status\": \"CONTENT_VALIDATION\", \"at\": \"2026-12-16T12:35:31.025580Z\"}, {\"status\": \"FAILED\", \"at\": \"2026-12-16T12:35:31.027681Z\"}], \"timings\": {\"source_resolution_ms\": 1.09, \"planning_ms\": 5.79, \"workflow_generation_ms\": 52.34, \"content_validation_ms\": 0.15, \"rendering_ms\": 0.0, \"artifact_validation_ms\": 0.0, \"persistence_ms\": 0.0, \"total_ms\": 105.77}, \"warnings\": [\"DUPLICATE_CONTENT\", \"MOCK_RUNTIME_USED\"], \"source_refs\": {\"source_ids\": [\"src_01M9ZDKHCGT0RGXR9W42R6315Y\"], \"sources\": [{\"id\": \"src_01M9ZDKHCGT0RGXR9W42R6315Y\", \"type\": \"text\", \"name\": \"Pasted text\"}], \"source_count\": 1, \"observation_count\": 6, \"evidence_",
+      "detail": null
+    },
+    {
+      "id": 4,
+      "scenario": "Process multiple source documents together",
+      "status": "PASS",
+      "evidence": "2 sources ingested: ['COMPLETED', 'COMPLETED']",
+      "detail": null
+    },
+    {
+      "id": 5,
+      "scenario": "Generate multiple deliverable types from one source",
+      "status": "PASS",
+      "evidence": "4 deliverables, formats=['docx', 'md', 'pdf', 'pptx', 'xlsx']",
+      "detail": null
+    },
+    {
+      "id": 6,
+      "scenario": "Verify evidence links in generated content",
+      "status": "PASS",
+      "evidence": "workspace evidence items=1, cited=1",
+      "detail": null
+    },
+    {
+      "id": 7,
+      "scenario": "Detect unsupported claims",
+      "status": "PASS",
+      "evidence": "verification status=UNSUPPORTED, counts={'unsupported': 1, 'supported': 3}",
+      "detail": null
+    },
+    {
+      "id": 8,
+      "scenario": "Preserve source contradictions",
+      "status": "FAIL",
+      "evidence": "AttributeError: evidence_id",
+      "detail": null
+    },
+    {
+      "id": 9,
+      "scenario": "Apply audience-specific disclosure policies",
+      "status": "PASS",
+      "evidence": "PUBLIC on CONFIDENTIAL -> BLOCK; EXECUTIVES on clean INTERNAL -> ESCALATE",
+      "detail": null
+    },
+    {
+      "id": 10,
+      "scenario": "Detect and block sensitive information leakage in controlled cases",
+      "status": "PASS",
+      "evidence": "gate=FAIL, approve HTTP 409, raw values in findings=0",
+      "detail": null
+    },
+    {
+      "id": 11,
+      "scenario": "Run parallel and sequential agent workflows",
+      "status": "FAIL",
+      "evidence": "AssertionError: {\"type\":\"https://dynamism.local/errors/approval-required\",\"title\":\"Approval required\",\"status\":409,\"code\":\"APPROVAL_REQUIRED\",\"detail\":\"The plan requires approval before execution.\",\"instance\":\"/api/v1/workflows/wf_01M9ZDKKAG604QPCX1SKKDDEMK/execute\",\"request_id\":\"req_01M9ZDKKAW4DW96Z3RB6QEE29A\"}",
+      "detail": null
+    },
+    {
+      "id": 12,
+      "scenario": "Handle model unavailability",
+      "status": "PASS",
+      "evidence": "workflow=FAILED, task errors={'t1': 'MODEL_UNAVAILABLE', 't2': 'DEPENDENCY_FAILED'}",
+      "detail": null
+    },
+    {
+      "id": 13,
+      "scenario": "Handle worker failure",
+      "status": "FAIL",
+      "evidence": "AttributeError: module 'dynamism.services.jobs' has no attribute 'recover_expired_leases'",
+      "detail": null
+    },
+    {
+      "id": 14,
+      "scenario": "Recover from interrupted processing",
+      "status": "FAIL",
+      "evidence": "AttributeError: module 'dynamism.services.jobs' has no attribute 'recover_expired_leases'",
+      "detail": null
+    },
+    {
+      "id": 15,
+      "scenario": "Cancel a running task",
+      "status": "PASS",
+      "evidence": "task=CANCELLED, job=CANCELLED",
+      "detail": null
+    },
+    {
+      "id": 16,
+      "scenario": "Retry a failed task",
+      "status": "PASS",
+      "evidence": "final=SUCCEEDED, t1 attempt=2, executions=2",
+      "detail": null
+    },
+    {
+      "id": 17,
+      "scenario": "Review and edit generated content",
+      "status": "PASS",
+      "evidence": "workspace opened; edit created version 2",
+      "detail": null
+    },
+    {
+      "id": 18,
+      "scenario": "Verify new version creation",
+      "status": "PASS",
+      "evidence": "v2 parent=v1, history length=2",
+      "detail": null
+    },
+    {
+      "id": 19,
+      "scenario": "Approve a valid version",
+      "status": "PASS",
+      "evidence": "approval bound to version hash",
+      "detail": null
+    },
+    {
+      "id": 20,
+      "scenario": "Reject a version",
+      "status": "PASS",
+      "evidence": "empty reason HTTP 422; reject -> REJECTED",
+      "detail": null
+    },
+    {
+      "id": 21,
+      "scenario": "Block export of an unapproved version",
+      "status": "PASS",
+      "evidence": "POST /exports returned HTTP 409",
+      "detail": null
+    },
+    {
+      "id": 22,
+      "scenario": "Export an approved version",
+      "status": "PASS",
+      "evidence": "3/3 files hash-verified, ZIP manifest hashes match=True",
+      "detail": null
+    },
+    {
+      "id": 23,
+      "scenario": "Revalidate after source changes",
+      "status": "FAIL",
+      "evidence": "changed audience export HTTP 409; revalidate -> [{'artifact_id': 'art_01M9ZDKMT4D5JD3NKK0H25W30T', 'format': 'md', 'outcome': 'PASS', 'release_blocked': False}]; export HTTP 201",
+      "detail": null
+    },
+    {
+      "id": 24,
+      "scenario": "Revalidate after policy changes",
+      "status": "PASS",
+      "evidence": "policy change export HTTP 409; revalidate HTTP 200; export HTTP 201",
+      "detail": null
+    },
+    {
+      "id": 25,
+      "scenario": "Verify chatbot access and permissions",
+      "status": "PASS",
+      "evidence": "mock reply stored (779 chars); assistant paths=9; approve route absent (HTTP 404)",
+      "detail": null
+    }
+  ],
+  "dataset_checks": [
+    {
+      "check": "malformed file handled without crash",
+      "status": "PASS",
+      "evidence": "source status=FAILED, error=FILE_PARSE_FAILED"
+    },
+    {
+      "check": "prompt-injection content flagged as untrusted data",
+      "status": "PASS",
+      "evidence": "source status=COMPLETED_WITH_WARNINGS, metadata keys=['canonical_url', 'content_hash', 'detected_format', 'error_code', 'error_detail', 'extraction', 'extraction_status', 'file_size', 'http_status', 'id', 'ingestion_status', 'latest_job', 'media_type', 'metadata', 'normalized_filename', 'original_filename', 'parent_source_id', 'project_id', 'redirects', 'resolved_url', 'retrieved_at', 'schema_version', 'security_status', 'source_name', 'source_type', 'storage_reference', 'submitted_at', 'submitted_url', 'task_id', 'task_input_id', 'text_role']"
+    },
+    {
+      "check": "long document ingested",
+      "status": "PASS",
+      "evidence": "status=COMPLETED, bytes=19714"
+    },
+    {
+      "check": "confidential sensitive content detected and classified",
+      "status": "FAIL",
+      "evidence": "classification=CREDENTIALS_SECRETS, categories=['API_KEY', 'CREDIT_CARD', 'EMAIL', 'INTERNAL_HOSTNAME']"
+    }
+  ],
+  "quality": {
+    "reference_definition": "writ.executive_brief",
+    "structure_valid": true,
+    "sections_present": 4,
+    "sections_required": 4,
+    "factual_blocks": 4,
+    "factual_blocks_with_resolving_evidence": 4,
+    "evidence_coverage": 1.0,
+    "unsupported_claim_rate": 0.0,
+    "verification_status": "VERIFIED",
+    "verification_counts": {
+      "supported": 4
+    },
+    "numbers_in_output": 4,
+    "numbers_supported": 4,
+    "numerical_accuracy": 1.0,
+    "contradiction_count": 0,
+    "privacy_leaks_in_output": 0,
+    "privacy_violation_rate": 0.0,
+    "word_count": 32,
+    "readability_note": "Non-empty prose in every section; deterministic word count only, no subjective readability score.",
+    "tone_metadata_audience": "EXECUTIVES",
+    "format_compliance": "checked during export (md/pdf/docx)",
+    "human_correction_effort": "0 edits needed for the deterministic fixture; subjective editing effort is not automated and is recorded as a limitation.",
+    "workspace_contains_canary": false
+  },
+  "limitations": [
+    "Generation uses the labelled deterministic test router; live model output quality is not judged by a model.",
+    "Subjective readability, tone suitability and human editing effort are not scored automatically; deterministic proxies are reported.",
+    "The privacy test uses controlled fake values and proves only those controlled cases."
+  ]
+}

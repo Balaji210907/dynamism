@@ -1,0 +1,278 @@
+{
+  "generated_at": "2026-12-17T08:16:30Z",
+  "project_id": "prj_01MA1H60KSB43ETF7K2XAMWJTC",
+  "task_id": "tsk_01MA1H60P3SM9YZXS716WK9184",
+  "understand_queue": "QUEUED",
+  "understanding": {
+    "observation_count": 11,
+    "by_type": {
+      "document_structure": 1,
+      "document_summary": 1,
+      "ocr_text": 7,
+      "page_ocr_text": 1,
+      "document_figure": 1
+    },
+    "by_modality": {
+      "document": 11
+    },
+    "job_status": "SUCCEEDED",
+    "ocr_models": [
+      "paddleocr-ppocrv6"
+    ],
+    "ocr_text_sample": "SCANNED REPORT 2026"
+  },
+  "transformation_id": "trq_01MA1H7392JZM55E1GAY7QNEK1",
+  "transformation": {
+    "status": "GENERATED_WITH_WARNINGS",
+    "warnings": [
+      "SECURITY_REVIEW_REQUIRED:pdf",
+      "SECURITY_REVIEW_REQUIRED:docx"
+    ],
+    "timings": {
+      "source_resolution_ms": 0.64,
+      "planning_ms": 4.87,
+      "workflow_generation_ms": 64542.61,
+      "content_validation_ms": 0.36,
+      "rendering_ms": 53.74,
+      "artifact_validation_ms": 22.24,
+      "persistence_ms": 78.66,
+      "total_ms": 64739.06
+    },
+    "source_refs": {
+      "source_ids": [
+        "src_01MA1H60P3SM9YZXS716WK9186"
+      ],
+      "sources": [
+        {
+          "id": "src_01MA1H60P3SM9YZXS716WK9186",
+          "type": "file",
+          "name": "scanned_report_live.pdf"
+        }
+      ],
+      "source_count": 1,
+      "observation_count": 11,
+      "evidence_count": 11
+    },
+    "output_count": 1,
+    "artifact_count": 2,
+    "wall_seconds": 66.4,
+    "outputs": [
+      {
+        "deliverable_id": "writ.technical_report",
+        "status": "GENERATED_WITH_WARNINGS",
+        "validation": {
+          "valid": true,
+          "errors": [],
+          "warnings": [],
+          "checks": {
+            "schema": "passed",
+            "required_sections": "passed",
+            "evidence_linkage": "passed",
+            "numbers_preserved": "passed",
+            "language": "passed",
+            "duplicates": "passed"
+          },
+          "cited_evidence_ids": [
+            "evd_01MA1H738PNSKSXVM4G19NF7E6",
+            "evd_01MA1H738Q1ZJ1FTGT8HRW982P",
+            "evd_01MA1H738V0WPYHZK448RBYFKX",
+            "evd_01MA1H738RH2VCHYPRHD9B9REM",
+            "evd_01MA1H738RH2VCHYPRHD9B9REQ",
+            "evd_01MA1H738SHABQ05Y8DXKH7PTE",
+            "evd_01MA1H738TC7PQ4Z6AD5FWMQFY",
+            "evd_01MA1H738TC7PQ4Z6AD5FWMQG1",
+            "evd_01MA1H738MN00S1551JNDJPFD4",
+            "evd_01MA1H738V0WPYHZK448RBYFM0"
+          ],
+          "numeric_claims_checked": 5,
+          "formats": [
+            {
+              "format": "pdf",
+              "status": "generated",
+              "artifact_id": "art_01MA1H92BXBC4HVW0Z18Q1P3EG",
+              "filename": "writ.technical_report_technical-report-revenue-growth-units-safety-and.pdf",
+              "size_bytes": 8053,
+              "sha256": "04e65620de98994332b2b58d7af9eb2d5121e961d5d506fbe2e8d19cd8422748",
+              "renderer_id": "renderer.pdf",
+              "validation": {
+                "valid": true,
+                "method": "pypdf reopen; page count, title, section titles and evidence ids present",
+                "pages": 2,
+                "missing": []
+              },
+              "security": {
+                "outcome": "NEEDS_REVIEW",
+                "release_blocked": false,
+                "classification": "INTERNAL",
+                "audience": "TECHNICAL_TEAM",
+                "disclosure_action": "ALLOW",
+                "gate_id": "sgt_01MA1H92CWGR5T4HY5QTQFWEV3",
+                "inspection_status": "COMPLETE",
+                "verification_status": "UNSUPPORTED",
+                "finding_count": 0,
+                "blocking_findings": 0,
+                "review_findings": 0
+              }
+            },
+            {
+              "format": "docx",
+              "status": "generated",
+              "artifact_id": "art_01MA1H92F434MZ53R9PJNXRQ0V",
+              "filename": "writ.technical_report_technical-report-revenue-growth-units-safety-and.docx",
+              "size_bytes": 37972,
+              "sha256": "dd6bf79e3562da1945028e863a6c2b79425fda2d53f682666d2ba7d8a47d8d7b",
+              "renderer_id": "renderer.docx",
+              "validation": {
+                "valid": true,
+                "method": "python-docx reopen; title, section headings and evidence ids present",
+                "missing": [],
+                "paragraphs": 27
+              },
+              "security": {
+                "outcome": "NEEDS_REVIEW",
+                "release_blocked": false,
+                "classification": "INTERNAL",
+                "audience": "TECHNICAL_TEAM",
+                "disclosure_action": "ALLOW",
+                "gate_id": "sgt_01MA1H92G3XK8VSH1ZTE5Q73VD",
+                "inspection_status": "COMPLETE",
+                "verification_status": "UNSUPPORTED",
+                "finding_count": 0,
+                "blocking_findings": 0,
+                "review_findings": 0
+              }
+            }
+          ],
+          "renderer_failures": []
+        },
+        "warnings": [
+          "SECURITY_REVIEW_REQUIRED:pdf",
+          "SECURITY_REVIEW_REQUIRED:docx"
+        ],
+        "content_version_id": "dvr_01MA1H92BBCBEZMXA7KHWHW512",
+        "artifacts": [
+          {
+            "id": "art_01MA1H92BXBC4HVW0Z18Q1P3EG",
+            "format": "pdf",
+            "filename": "writ.technical_report_technical-report-revenue-growth-units-safety-and.pdf",
+            "size_bytes": 8053
+          },
+          {
+            "id": "art_01MA1H92F434MZ53R9PJNXRQ0V",
+            "format": "docx",
+            "filename": "writ.technical_report_technical-report-revenue-growth-units-safety-and.docx",
+            "size_bytes": 37972
+          }
+        ]
+      }
+    ]
+  },
+  "approval": {
+    "version_id": "dvr_01MA1H92BBCBEZMXA7KHWHW512",
+    "http_status": 200,
+    "status": "APPROVED",
+    "current_approval": {
+      "id": "apr_01MA1H944WA8JQ8TJ9SA1G57PV",
+      "actor": "prf_local",
+      "approver_role": "administrator",
+      "approver_clearance": "RESTRICTED",
+      "content_hash_at_approval": "839b426c7cef75642407ab893c418858dbba1cf73d74c770215943e88358aacd",
+      "created_at": "2026-12-17T08:18:12.764087Z",
+      "reason": "Approved after human review of the validated technical report."
+    },
+    "export_eligibility": {
+      "can_export": true,
+      "blocking_reasons": []
+    },
+    "detail": null
+  },
+  "export": {
+    "http_status": 201,
+    "export_id": "exp_01MA1H945JZG1Z9AAPFZDDTC4H",
+    "status": "EXPORT_READY",
+    "formats": [
+      "pdf",
+      "docx"
+    ],
+    "error_code": null,
+    "error_detail": null,
+    "download_http": 200,
+    "download_bytes": 39508,
+    "zip_magic_ok": true
+  },
+  "downloads": [
+    {
+      "artifact_id": "art_01MA1H92BXBC4HVW0Z18Q1P3EG",
+      "http_status": 200,
+      "bytes": 8053,
+      "magic_ok": true,
+      "detail": null
+    },
+    {
+      "artifact_id": "art_01MA1H92F434MZ53R9PJNXRQ0V",
+      "http_status": 200,
+      "bytes": 37972,
+      "magic_ok": true,
+      "detail": null
+    }
+  ],
+  "preview_excerpt": "",
+  "workflow_id": "wf_01MA1H946ET384RMFD9JWQQQ37",
+  "workflow_initial_status": "AWAITING_APPROVAL",
+  "workflow_execute_http": 200,
+  "workflow": {
+    "status": "PARTIALLY_SUCCEEDED",
+    "approval_state": "APPROVED",
+    "task_counts": {
+      "total": 5,
+      "SUCCEEDED": 3,
+      "FAILED": 1,
+      "BLOCKED": 1
+    },
+    "error_code": null,
+    "error_detail": null,
+    "wall_seconds": 159.8,
+    "tasks": [
+      {
+        "task_key": "t1",
+        "title": "Research and Source Analysis: analyse the sources and extract traceable findings",
+        "status": "SUCCEEDED",
+        "agent_id": "research.source_analysis",
+        "model_id": null,
+        "error_code": null
+      },
+      {
+        "task_key": "t2",
+        "title": "Evidence Analysis: extract and assess claims with supporting evidence",
+        "status": "SUCCEEDED",
+        "agent_id": "evidence.analysis",
+        "model_id": null,
+        "error_code": null
+      },
+      {
+        "task_key": "t3",
+        "title": "Summarisation and Content Organisation: summarise and consolidate the analysis",
+        "status": "SUCCEEDED",
+        "agent_id": "content.summarisation",
+        "model_id": null,
+        "error_code": null
+      },
+      {
+        "task_key": "t4",
+        "title": "Quality and Evidence Review: review quality, contradictions and coverage gaps",
+        "status": "FAILED",
+        "agent_id": "governance.evidence_review",
+        "model_id": null,
+        "error_code": "SCHEMA_VALIDATION_FAILED"
+      },
+      {
+        "task_key": "t5",
+        "title": "Deliverable Content Generation: complete the part of the request this agent covers",
+        "status": "BLOCKED",
+        "agent_id": "content.deliverable_generation",
+        "model_id": null,
+        "error_code": "DEPENDENCY_FAILED"
+      }
+    ]
+  }
+}

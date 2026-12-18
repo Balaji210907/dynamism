@@ -101,6 +101,7 @@ Start at [`docs/README.md`](docs/README.md) for the reading order and the docume
 Quick links:
 
 - [Development setup](docs/DEVELOPMENT_SETUP.md)
+- [Rebuild local environment after clone](docs/REBUILD_LOCAL_ENV.md), including the Python environments, model weights and database that are too big for GitHub
 - [Phase 02 implementation report](docs/PHASE_02_IMPLEMENTATION_REPORT.md)
 - [Product requirements](docs/PRODUCT_REQUIREMENTS.md)
 - [System architecture](docs/SYSTEM_ARCHITECTURE.md)
