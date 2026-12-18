@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dynamism.local/schemas/deliverables/soc.public_awareness_post.json",
+  "title": "Public awareness post content schema",
+  "description": "Deliverable-specific content contract. Sections and blocks follow the generic DeliverableContent shape.",
+  "x-definition-id": "soc.public_awareness_post",
+  "x-required-sections": [
+    "message",
+    "key_points"
+  ],
+  "x-section-ids": [
+    "message",
+    "key_points",
+    "call_to_action"
+  ],
+  "type": "object",
+  "required": [
+    "definition_id",
+    "title",
+    "sections",
+    "citations",
+    "gaps"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "definition_id": {
+      "type": "string",
+      "const": "soc.public_awareness_post"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "subtitle": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "blocks"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "metadata": {
+      "type": "object"
+    }
+  }
+}

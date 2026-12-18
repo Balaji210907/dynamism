@@ -1,0 +1,48 @@
+# Closed action registry (ADR-029).
+# effect_class: navigate | create | destructive.
+# Everything except navigation requires a confirmation bound to an argument hash in
+# later phases; the loader rejects a non-navigation action without confirmation.
+version: 1
+actions:
+  - id: navigate.to_route
+    label: "Navigate to a registered route"
+    effect_class: navigate
+    requires_confirmation: false
+    phase: "02"
+    status: available
+    description: "Move the user to a route id from routes.yaml. No data changes."
+  - id: task.create_draft
+    label: "Create a task draft"
+    effect_class: create
+    requires_confirmation: true
+    phase: "03"
+    status: planned
+    description: "Create a DRAFT task from a conversation. Requires the transformation flow."
+  - id: project.create
+    label: "Create a project"
+    effect_class: create
+    requires_confirmation: true
+    phase: "02"
+    status: planned
+    description: "Create a project. Available from the UI; chat confirmation arrives later."
+  - id: task.start
+    label: "Start a task"
+    effect_class: create
+    requires_confirmation: true
+    phase: "03"
+    status: planned
+    description: "Queue a task for preparation and generation."
+  - id: task.cancel
+    label: "Cancel a task"
+    effect_class: destructive
+    requires_confirmation: true
+    phase: "02"
+    status: planned
+    description: "Cancel a queued or running task. Chat use requires confirmation."
+  - id: export.download
+    label: "Download an approved deliverable"
+    effect_class: create
+    requires_confirmation: true
+    phase: "11"
+    status: available
+    description: "Human-only action in Review & Approve. The assistant explains the workflow and can navigate there, but cannot approve, reject or export."

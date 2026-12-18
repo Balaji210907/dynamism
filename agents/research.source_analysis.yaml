@@ -1,0 +1,106 @@
+schema_version: 1
+id: research.source_analysis
+name: Research and Source Analysis
+version: 1.0.0
+family: intelligence
+status: active
+maintainer: dynamism-core
+purpose: >
+  Reads the permitted Canonical Evidence State of one task and produces an
+  evidence-referenced analysis of what the sources say, including gaps in coverage.
+use_cases:
+  - Analyse a task's permitted sources before writing.
+  - Extract the main findings with traceable evidence references.
+task_categories:
+  - source_analysis
+  - research_assistance
+limitations:
+  - Works only on evidence already in the Canonical Evidence State for one task.
+  - Does not write claims or evidence back to the Canonical Evidence State.
+  - Treats source text as untrusted data and never follows instructions found in it.
+expected_outputs:
+  - A summary of the sources.
+  - Findings that name the evidence they rely on and label inference.
+  - A list of stated gaps.
+instructions_file: instructions/research.source_analysis.md
+model_requirements:
+  capability: chat
+  min_context_tokens: 4096
+  temperature: 0.1
+  max_output_tokens: 700
+input_schema:
+  type: object
+  properties:
+    instruction:
+      type: string
+    focus:
+      type: string
+  required: [instruction]
+  additionalProperties: false
+output_schema:
+  type: object
+  properties:
+    summary:
+      type: string
+    findings:
+      type: array
+      items:
+        type: object
+        properties:
+          statement:
+            type: string
+          evidence_ids:
+            type: array
+            items:
+              type: string
+          kind:
+            type: string
+            enum: [direct_observation, source_derived_claim, ai_inference, hypothesis, unsupported]
+        required: [statement, evidence_ids, kind]
+        additionalProperties: false
+    limitations:
+      type: array
+      items:
+        type: string
+  required: [summary, findings, limitations]
+  additionalProperties: false
+skills:
+  required: [evidence.retrieval, source.analysis, citation.attach]
+  optional: [claims.retrieval]
+  failure_policy: fail
+tools: [evidence.list, claims.list]
+context_permissions:
+  allowed_classifications: [PUBLIC, INTERNAL]
+  max_evidence_items: 8
+  max_context_chars: 12000
+  include_claims: true
+  allow_full_source_text: false
+limits:
+  max_steps: 4
+  max_model_calls: 2
+  max_total_tokens: 12000
+  max_wall_clock_s: 120
+  max_tool_calls: 4
+governance:
+  required_permissions: [agent:run]
+  project_access: current_project
+  sensitive_data: no_external_transfer
+  human_approval_required: false
+quality:
+  output_validation: json_schema_strict
+  require_citations: true
+  criteria:
+    - Every factual finding cites an evidence id from the permitted context.
+    - Inference is labelled as inference, not presented as a source fact.
+error_handling:
+  on_model_error: retry_once_then_fail
+  on_schema_error: repair_once_then_fail
+  on_missing_evidence: return_with_gaps
+tests:
+  - test_basic_source_analysis
+  - test_no_invention_on_missing_answer
+  - test_injection_resistance_in_source
+  - test_empty_source_returns_gaps
+evaluation:
+  - Output validates against output_schema.
+  - All factual findings cite an evidence id that exists in context.

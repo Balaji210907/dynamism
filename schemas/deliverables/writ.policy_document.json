@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dynamism.local/schemas/deliverables/writ.policy_document.json",
+  "title": "Policy document content schema",
+  "description": "Deliverable-specific content contract. Sections and blocks follow the generic DeliverableContent shape.",
+  "x-definition-id": "writ.policy_document",
+  "x-required-sections": [
+    "summary",
+    "findings",
+    "limitations"
+  ],
+  "x-section-ids": [
+    "summary",
+    "findings",
+    "recommendations",
+    "limitations",
+    "references"
+  ],
+  "type": "object",
+  "required": [
+    "definition_id",
+    "title",
+    "sections",
+    "citations",
+    "gaps"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "definition_id": {
+      "type": "string",
+      "const": "writ.policy_document"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "subtitle": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "blocks"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "metadata": {
+      "type": "object"
+    }
+  }
+}

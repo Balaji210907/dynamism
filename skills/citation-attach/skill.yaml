@@ -1,0 +1,99 @@
+schema_version: 1
+id: citation.attach
+name: Source Attribution and Citation Validation
+version: 1.0.0
+description: >
+  Validates evidence ids cited by an agent result against the permitted context, removes
+  unknown references, builds a citation map back to sources and requires citations on
+  source-derived and direct-observation items.
+category: governance
+origin: builtin
+status: active
+maintainer: dynamism-core
+licence: LicenseRef-Dynamism-Internal
+implementation: deterministic
+purpose: Keep source references traceable and reject unsupported factual citations.
+operations:
+  - validate cited evidence ids
+  - attach citation metadata
+  - flag missing citations
+capabilities: [citation_validation, source_attribution]
+compatible_agents: ["*"]
+aliases: [citation-attach, Source Attribution]
+input_schema:
+  type: object
+  properties:
+    result:
+      type: object
+    evidence_ids:
+      type: array
+      items:
+        type: string
+  required: [result, evidence_ids]
+  additionalProperties: false
+output_schema:
+  type: object
+  properties:
+    valid:
+      type: boolean
+    citations:
+      type: array
+      items:
+        type: object
+        properties:
+          evidence_id:
+            type: string
+          source_id:
+            type: string
+          location:
+            type: object
+          text_hash:
+            type: string
+          classification:
+            type: string
+        required: [evidence_id, source_id, location, text_hash, classification]
+        additionalProperties: false
+    invalid_evidence_ids:
+      type: array
+      items:
+        type: string
+    warnings:
+      type: array
+      items:
+        type: string
+  required: [valid, citations, invalid_evidence_ids, warnings]
+  additionalProperties: false
+requires:
+  capabilities: []
+  tools: []
+  skills: []
+permissions:
+  data_access: [evidence]
+  tool_allowlist: []
+  write_access: false
+  external_network_access: false
+  filesystem_access: false
+  execution: in_process
+limits:
+  max_calls: 2
+  max_wall_clock_s: 10
+  max_tool_calls: 0
+  max_total_tokens: 12000
+behaviour: >
+  Walks evidence_ids fields in the agent result, removes ids that are not in the
+  permitted context, maps valid ids to their source and location, and fails validation
+  when a factual item has no valid citation.
+failure_behaviour: >
+  Raises a validation error on a missing factual citation. Unknown evidence ids are
+  removed and recorded as a warning, which marks the result partial.
+activation:
+  auto_detect: false
+  keywords: [citation, source, attribution]
+skills_conflicts: []
+provenance:
+  source: builtin:dynamism/apps/api/dynamism/services/agents/runtime.py
+  approval_status: approved
+  licence_review: done
+tests:
+  - test_citation_attach_removes_unknown_ids
+  - test_citation_attach_requires_evidence_for_factual_items

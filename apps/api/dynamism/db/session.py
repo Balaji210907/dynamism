@@ -1,0 +1,180 @@
+"""Database engine and session management.
+
+SQLite is configured once, in one place: WAL, foreign keys on, a busy timeout, and an
+8 KiB page size. Tests build the schema with ``create_all``; real deployments use
+Alembic migrations (``database/migrations``).
+"""
+
+from __future__ import annotations
+
+import threading
+from collections.abc import Iterator
+from contextlib import contextmanager, suppress
+from pathlib import Path
+
+from sqlalchemy import create_engine, event, text
+from sqlalchemy.engine import Engine
+from sqlalchemy.orm import Session, sessionmaker  # noqa: F401 - Session used in annotations
+
+from ..db.base import Base, utcnow
+from ..db.models import AppProfile
+
+_engine: Engine | None = None
+_session_factory: sessionmaker[Session] | None = None
+
+
+def _apply_sqlite_pragmas(dbapi_connection, _record) -> None:  # type: ignore[no-untyped-def]
+    cursor = dbapi_connection.cursor()
+    cursor.execute("PRAGMA journal_mode=WAL")
+    cursor.execute("PRAGMA foreign_keys=ON")
+    cursor.execute("PRAGMA busy_timeout=15000")
+    cursor.execute("PRAGMA synchronous=NORMAL")
+    cursor.close()
+
+
+def make_engine(database_url: str) -> Engine:
+    is_sqlite = database_url.startswith("sqlite")
+    if is_sqlite and ":memory:" not in database_url:
+        path = database_url.replace("sqlite:///", "", 1)
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+    engine = create_engine(
+        database_url,
+        future=True,
+        connect_args={"check_same_thread": False} if is_sqlite else {},
+    )
+    if is_sqlite:
+        event.listen(engine, "connect", _apply_sqlite_pragmas)
+        event.listen(engine, "connect", _set_page_size)
+        event.listen(engine, "before_cursor_execute", _before_sqlite_write)
+        event.listen(engine, "commit", _after_sqlite_transaction)
+        event.listen(engine, "rollback", _after_sqlite_transaction)
+    return engine
+
+
+# SQLite allows one writer. Threads in this process take one process-wide lock at the
+# first write of a transaction and hold it until commit or rollback. Waiting here,
+# before touching the database, avoids SQLite lock-upgrade errors and avoids holding
+# the SQLite write lock while waiting for another Python lock (for example the audit
+# hash-chain lock). Read-only transactions do not take this lock.
+_WRITE_LOCK = threading.RLock()
+_HELD_CONNECTIONS: set[int] = set()
+_HELD_GUARD = threading.Lock()
+_WRITE_VERBS = ("INSERT", "UPDATE", "DELETE", "REPLACE", "CREATE", "DROP", "ALTER", "VACUUM", "REINDEX")
+
+
+def _connection_key(conn) -> int:  # type: ignore[no-untyped-def]
+    try:
+        return id(conn.connection.dbapi_connection)
+    except AttributeError:
+        return id(conn)
+
+
+def _acquire_write(conn) -> None:  # type: ignore[no-untyped-def]
+    key = _connection_key(conn)
+    with _HELD_GUARD:
+        if key in _HELD_CONNECTIONS:
+            return
+    _WRITE_LOCK.acquire()
+    with _HELD_GUARD:
+        _HELD_CONNECTIONS.add(key)
+
+
+def _release_write(conn) -> None:  # type: ignore[no-untyped-def]
+    key = _connection_key(conn)
+    with _HELD_GUARD:
+        if key not in _HELD_CONNECTIONS:
+            return
+        _HELD_CONNECTIONS.discard(key)
+    with suppress(RuntimeError):  # pragma: no cover - transaction ended on another thread
+        _WRITE_LOCK.release()
+
+
+def _before_sqlite_write(conn, cursor, statement, parameters, context, executemany) -> None:  # type: ignore[no-untyped-def]
+    words = statement.lstrip().split(None, 1)
+    verb = words[0].upper() if words else ""
+    if verb in _WRITE_VERBS or (verb == "WITH" and (" INSERT " in statement.upper() or " UPDATE " in statement.upper() or " DELETE " in statement.upper())):
+        _acquire_write(conn)
+
+
+def _after_sqlite_transaction(conn) -> None:  # type: ignore[no-untyped-def]
+    _release_write(conn)
+
+
+def acquire_write_lock(session: Session) -> None:
+    """Take the process-wide SQLite write lock for this session's connection.
+
+    Call this before taking a Python lock that is also acquired while holding the
+    SQLite write lock, so lock order is always SQLite write lock then Python lock.
+    """
+    bind = session.get_bind()
+    if bind is not None and bind.dialect.name == "sqlite":
+        _acquire_write(session.connection())
+
+
+def _set_page_size(dbapi_connection, _record) -> None:  # type: ignore[no-untyped-def]
+    # Only effective on a new database; harmless afterwards.
+    cursor = dbapi_connection.cursor()
+    try:
+        cursor.execute("PRAGMA page_size=8192")
+    finally:
+        cursor.close()
+
+
+def init_engine(database_url: str) -> Engine:
+    global _engine, _session_factory
+    _engine = make_engine(database_url)
+    _session_factory = sessionmaker(bind=_engine, expire_on_commit=False, future=True)
+    return _engine
+
+
+def get_engine() -> Engine:
+    if _engine is None:
+        raise RuntimeError("database engine is not initialised")
+    return _engine
+
+
+def get_session_factory() -> sessionmaker[Session]:
+    if _session_factory is None:
+        raise RuntimeError("database engine is not initialised")
+    return _session_factory
+
+
+def session_scope() -> Session:
+    return get_session_factory()()
+
+
+@contextmanager
+def transaction() -> Iterator[Session]:
+    session = session_scope()
+    try:
+        yield session
+        session.commit()
+    except Exception:
+        session.rollback()
+        raise
+    finally:
+        session.close()
+
+
+def create_schema(database_url: str) -> Engine:
+    """Create every table. Used by tests and by ``dynamism init-db --create``."""
+    engine = init_engine(database_url)
+    Base.metadata.create_all(engine)
+    seed_local_profile()
+    return engine
+
+
+def seed_local_profile() -> None:
+    with transaction() as session:
+        if session.get(AppProfile, "prf_local") is None:
+            session.add(AppProfile(id="prf_local", display_name="Local user", created_at=utcnow()))
+
+
+def database_health() -> dict[str, object]:
+    try:
+        with transaction() as session:
+            session.execute(text("SELECT 1"))
+            profile = session.get(AppProfile, "prf_local")
+        return {"status": "ok", "profile": profile.display_name if profile else None}
+    except Exception as exc:  # pragma: no cover - defensive
+        return {"status": "unavailable", "reason": type(exc).__name__}

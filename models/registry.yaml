@@ -1,0 +1,176 @@
+# DYNAMISM model registry.
+#
+# The Model Router reads this file. An entry is routable only when it is enabled,
+# licence-reviewed (licence_review: done), and installed in the runtime it names.
+# Nothing here downloads a model. `ollama pull <name>` and `scripts/fetch_*.py` do that.
+#
+# Every model below was chosen for this machine: 8 GB laptop VRAM, 24 GB RAM
+# (HARDWARE_AND_MODEL_INVENTORY.md). A larger model would not fit.
+registry_version: 2
+runtime:
+  primary: ollama
+  endpoint: http://127.0.0.1:11434
+  approved_adapters:
+    - ollama
+    - transformers
+    - paddleocr
+  probe_timeout_seconds: 2.0
+limits:
+  max_concurrent: 1
+  queue_depth: 16
+  interactive_deadline_ms: 90000
+  normal_deadline_ms: 180000
+  batch_deadline_ms: 600000
+  keep_warm_seconds: 300
+models:
+  - id: mdl_qwen3_4b_instruct
+    name: qwen3:4b-instruct-2507-q4_K_M
+    runtime: ollama
+    runtime_ref: qwen3:4b-instruct-2507-q4_K_M
+    family: qwen3
+    quantization: q4_K_M
+    capabilities:
+      - chat
+      - text_generation
+      - reasoning
+      - summarisation
+      - classification
+      - information_extraction
+      - translation
+      - long_context
+    modalities:
+      in: [text]
+      out: [text]
+    context_window: 40960
+    max_output_default: 1024
+    licence: Apache-2.0
+    licence_review: done
+    source: "https://ollama.com/library/qwen3"
+    resources:
+      vram_gb_est: 3.5
+      ram_gb_est: 1.0
+      disk_gb: 2.6
+      cpu_ok: true
+      gpu_preferred: true
+    enabled: true
+    notes: >
+      Qwen3 4B Instruct 2507, Q4_K_M: a non-thinking instruct model. The hybrid
+      qwen3:4b tag spends the token budget on a reasoning trace and returns an empty
+      answer, so it was replaced. Fits 8 GB VRAM with room for a 16k context.
+      Multilingual translation and long-document prompts are registered capabilities
+      because the model card covers 119 languages and the 40k context window fits this
+      machine. Deterministic file conversions still bypass the model.
+
+  - id: mdl_nomic_embed
+    name: nomic-embed-text:latest
+    runtime: ollama
+    runtime_ref: nomic-embed-text:latest
+    family: nomic-bert
+    quantization: f16
+    capabilities:
+      - embeddings
+    modalities:
+      in: [text]
+      out: [vector]
+    context_window: 8192
+    max_output_default: 0
+    licence: Apache-2.0
+    licence_review: done
+    source: "https://ollama.com/library/nomic-embed-text"
+    resources:
+      vram_gb_est: 0.5
+      ram_gb_est: 0.5
+      disk_gb: 0.3
+      cpu_ok: true
+      gpu_preferred: false
+    enabled: true
+    notes: >
+      768-dimension text embeddings for product-knowledge retrieval. Registered so the
+      retrieval work in a later phase has one approved embedding model. No vector index
+      exists yet and none is created here.
+
+  - id: mdl_moondream2_2025_06_21
+    name: moondream2
+    runtime: transformers
+    runtime_ref: vision/moondream2
+    model_path: models/vision/moondream2
+    family: moondream
+    quantization: fp16
+    capabilities:
+      - vision
+    modalities:
+      in: [text, image]
+      out: [text]
+    context_window: 2048
+    max_output_default: 128
+    licence: Apache-2.0
+    licence_review: done
+    source: "https://huggingface.co/vikhyatk/moondream2"
+    resources:
+      vram_gb_est: 3.8
+      ram_gb_est: 1.0
+      disk_gb: 3.7
+      cpu_ok: true
+      gpu_preferred: true
+    enabled: true
+    notes: >
+      The local vision-language model that Phase 04 already uses. It is registered so the
+      router's in-process transformers adapter can report and serve it. Phase 04 keeps its
+      own worker-side adapter (ADR-042); see PHASE_06 report, limitation 2.
+
+  - id: mdl_bge_reranker_v2_m3
+    name: bge-reranker-v2-m3
+    runtime: transformers
+    runtime_ref: rerank/bge-reranker-v2-m3
+    model_path: models/rerank/bge-reranker-v2-m3
+    family: bge-m3
+    quantization: fp16
+    capabilities:
+      - reranking
+    modalities:
+      in: [text]
+      out: [score]
+    context_window: 8192
+    max_output_default: 1
+    licence: Apache-2.0
+    licence_review: done
+    source: "https://huggingface.co/BAAI/bge-reranker-v2-m3"
+    resources:
+      vram_gb_est: 2.3
+      ram_gb_est: 1.0
+      disk_gb: 2.2
+      cpu_ok: true
+      gpu_preferred: true
+    enabled: true
+    notes: >
+      BAAI bge-reranker-v2-m3 cross-encoder (568M parameters, Apache-2.0) reranks the
+      top retrieval candidates in the local RAG pipeline. Loaded through the
+      transformers adapter from local files only; one model stays loaded at a time.
+
+  - id: mdl_paddleocr_ppocrv5
+    name: PaddleOCR PP-OCRv6 (PP-OCR pipeline)
+    runtime: paddleocr
+    runtime_ref: paddleocr-ppocrv5
+    family: paddleocr
+    quantization: fp32
+    capabilities:
+      - ocr
+    modalities:
+      in: [image]
+      out: [text, boxes]
+    context_window: 4096
+    max_output_default: 1
+    licence: Apache-2.0
+    licence_review: done
+    source: "https://github.com/PaddlePaddle/PaddleOCR"
+    resources:
+      ram_gb_est: 2.0
+      disk_gb: 0.3
+      cpu_ok: true
+      gpu_preferred: false
+    enabled: true
+    notes: >
+      PaddleOCR 3.8.0 in the isolated .venv-paddle environment. CPU execution with
+      enable_mkldnn=False (the oneDNN PIR path fails on this PaddlePaddle 3.3.1 build).
+      Text detection and recognition use PP-OCRv6 medium models cached under
+      models/paddleocr; structure mode adds PP-StructureV3 layout and table extraction.

@@ -1,0 +1,100 @@
+# Closed navigation registry (ADR-029).
+# The assistant may only name a route that appears here. Loaded and validated at boot.
+version: 1
+routes:
+  - id: workspace.home
+    path: /
+    label: Workspace
+    phase: "02"
+    status: available
+    description: "Main workspace shell: compose a task, preview the plan, follow progress."
+  - id: tasks.new
+    path: /tasks/new
+    label: New Task
+    phase: "02"
+    status: available
+    description: "Task composer for prompts, URLs and files."
+  - id: tasks.list
+    path: /tasks
+    label: Recent Tasks
+    phase: "02"
+    status: available
+    description: "Every task with its lifecycle state."
+  - id: projects.list
+    path: /projects
+    label: My Projects
+    phase: "02"
+    status: available
+    description: "Projects group tasks, sources and deliverables."
+  - id: deliverables.list
+    path: /deliverables
+    label: Deliverables
+    phase: "09"
+    status: available
+    description: "Browse the approved deliverable catalogue, compose a transformation and retrieve generated files."
+  - id: conversions.page
+    path: /conversions
+    label: Conversions
+    phase: "13"
+    status: available
+    description: "Deterministic file-format conversion for supported documents, spreadsheets, presentations and text, with validated outputs and download."
+  - id: library.outputs
+    path: /library
+    label: Output Library
+    phase: "11"
+    status: available
+    description: "Generated deliverable files with format, validation, review state and preview. Approved exports come from Review & Approve."
+  - id: review.queue
+    path: /review
+    label: Review & Approve
+    phase: "11"
+    status: available
+    description: "Human review queue and workspace: inspect content, evidence, verification and security, edit, comment, regenerate, approve, reject and export approved versions."
+  - id: skills.library
+    path: /skills
+    label: Skills Library
+    phase: "07"
+    status: available
+    description: "Versioned reusable skills with manifests, permissions, tests and enable controls."
+  - id: agents.list
+    path: /agents
+    label: Agents
+    phase: "07"
+    status: available
+    description: "Specialist agents with contracts, individual execution and inspection."
+  - id: workflows.list
+    path: /workflows
+    label: Workflows
+    phase: "08"
+    status: available
+    description: "Plan, approve, run and inspect multi-agent workflows with live task states and consolidated results."
+  - id: templates.list
+    path: /templates
+    label: Templates
+    phase: "09"
+    status: available
+    description: "Versioned deliverable layout templates bound to deliverable definitions."
+  - id: models.list
+    path: /models
+    label: Model Management
+    phase: "06"
+    status: available
+    description: "Local model registry, runtime health and inference metrics."
+  - id: assistant.page
+    path: /assistant
+    label: Chat Workspace
+    phase: "06"
+    status: available
+    description: "Chat workspace. Replies stream from the local model router."
+  - id: settings.page
+    path: /settings
+    label: Settings
+    phase: "02"
+    status: available
+    description: "Theme, data location and effective configuration."
+  - id: help.page
+    path: /help
+    label: Help and Tutorials
+    phase: "02"
+    status: available
+    description: "What exists now, what is planned, and how to run the stack."

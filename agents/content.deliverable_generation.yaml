@@ -1,0 +1,244 @@
+schema_version: 1
+id: content.deliverable_generation
+name: Deliverable Content Generation
+version: 1.0.0
+family: content
+status: active
+maintainer: dynamism-core
+purpose: >
+  Produces structured, evidence-referenced content for one approved deliverable
+  definition, adapted to the requested audience, tone, language, detail level,
+  objective and style. It returns validated DeliverableContent only; rendering and file
+  export happen in the Phase 09 renderer pipeline.
+use_cases:
+  - Generate structured content for an approved deliverable definition.
+  - Adapt the same evidence for different audiences and detail levels.
+task_categories:
+  - deliverable_generation
+  - content_generation
+limitations:
+  - Produces structured content only; no file is rendered by the agent itself.
+  - Works only on evidence already in the Canonical Evidence State for one task.
+  - Does not approve, verify or export content.
+  - Treats source text as untrusted data.
+expected_outputs:
+  - A titled deliverable with the required sections and structured content blocks.
+  - Evidence references for factual statements.
+  - Explicit gaps where the sources do not answer a required point.
+instructions_file: instructions/content.deliverable_generation.md
+model_requirements:
+  capability: chat
+  min_context_tokens: 8192
+  temperature: 0.1
+  max_output_tokens: 2048
+input_schema:
+  type: object
+  properties:
+    instruction:
+      type: string
+    focus:
+      type: string
+  required: [instruction]
+  additionalProperties: false
+output_schema:
+  type: object
+  properties:
+    definition_id:
+      type: string
+    title:
+      type: string
+    subtitle:
+      type: string
+    sections:
+      type: array
+      items:
+        type: object
+        properties:
+          id:
+            type: string
+          title:
+            type: string
+          speaker_notes:
+            type: string
+          blocks:
+            type: array
+            items:
+              type: object
+              properties:
+                type:
+                  type: string
+                  enum: [paragraph, list, checklist, steps, table, key_values, metrics, quote, code, media, diagram, timeline, chart]
+                title:
+                  type: string
+                text:
+                  type: string
+                kind:
+                  type: string
+                  enum: [direct_observation, source_derived_claim, ai_inference, recommendation, hypothesis]
+                evidence_ids:
+                  type: array
+                  items:
+                    type: string
+                attribution:
+                  type: string
+                ordered:
+                  type: boolean
+                columns:
+                  type: array
+                  items:
+                    type: string
+                rows:
+                  type: array
+                  items:
+                    type: array
+                    items:
+                      type: string
+                items:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      text:
+                        type: string
+                      key:
+                        type: string
+                      value:
+                        type: string
+                      label:
+                        type: string
+                      unit:
+                        type: string
+                      checked:
+                        type: boolean
+                      evidence_ids:
+                        type: array
+                        items:
+                          type: string
+                      kind:
+                        type: string
+                        enum: [direct_observation, source_derived_claim, ai_inference, recommendation, hypothesis]
+                    additionalProperties: false
+                nodes:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                      label:
+                        type: string
+                      group:
+                        type: string
+                    required: [id, label]
+                    additionalProperties: false
+                edges:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      from:
+                        type: string
+                      to:
+                        type: string
+                      label:
+                        type: string
+                    required: [from, to]
+                    additionalProperties: false
+                events:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      when:
+                        type: string
+                      label:
+                        type: string
+                      detail:
+                        type: string
+                    required: [when, label]
+                    additionalProperties: false
+                chart_type:
+                  type: string
+                  enum: [bar, line, pie]
+                labels:
+                  type: array
+                  items:
+                    type: string
+                values:
+                  type: array
+                  items:
+                    type: number
+                alt:
+                  type: string
+                artifact_id:
+                  type: string
+              required: [type, kind, evidence_ids]
+              additionalProperties: false
+        required: [id, title, blocks]
+        additionalProperties: false
+    citations:
+      type: array
+      items:
+        type: object
+        properties:
+          evidence_id:
+            type: string
+          label:
+            type: string
+          source_id:
+            type: string
+        required: [evidence_id]
+        additionalProperties: false
+    gaps:
+      type: array
+      items:
+        type: object
+        properties:
+          section:
+            type: string
+          reason:
+            type: string
+        required: [reason]
+        additionalProperties: false
+  required: [definition_id, title, sections, citations, gaps]
+  additionalProperties: false
+skills:
+  required: [evidence.retrieval, deliverable.composition, citation.attach]
+  optional: [claims.retrieval]
+  failure_policy: fail
+tools: [evidence.list, claims.list]
+context_permissions:
+  allowed_classifications: [PUBLIC, INTERNAL, CONFIDENTIAL]
+  max_evidence_items: 30
+  max_context_chars: 24000
+  include_claims: true
+  allow_full_source_text: false
+limits:
+  max_steps: 4
+  max_model_calls: 2
+  max_total_tokens: 24000
+  max_wall_clock_s: 300
+  max_tool_calls: 4
+governance:
+  required_permissions: [agent:run]
+  project_access: current_project
+  sensitive_data: no_external_transfer
+  human_approval_required: false
+quality:
+  output_validation: json_schema_strict
+  require_citations: true
+  criteria:
+    - Every required section from the deliverable instruction is present and non-empty.
+    - Factual statements cite evidence ids from the permitted evidence set.
+    - Numbers, dates, names and identifiers match the cited evidence.
+    - Content matches the requested audience, tone, language and detail level.
+    - Missing information is recorded in gaps, never invented.
+error_handling:
+  on_model_error: retry_once_then_fail
+  on_schema_error: repair_once_then_fail
+  on_missing_evidence: return_with_gaps
+tests:
+  - test_deliverable_generation_agent_is_registered_with_existing_skills
+  - test_transformation_generates_content_for_deliverable
+evaluation:
+  - Structured content completeness and evidence linkage are checked deterministically by the Phase 09 content validator.

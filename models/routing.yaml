@@ -1,0 +1,19 @@
+# Routing policy skeleton. Phase 06 fills in capability routing and scheduling.
+# The rule that already holds: no capability may be served by an unregistered model.
+routing_version: 1
+policies:
+  default:
+    require_registered_model: true
+    allow_cloud_providers: false
+    on_capability_missing: report_unavailable
+    timeout_seconds: 120
+  chat:
+    require_registered_model: true
+    allow_cloud_providers: false
+    on_capability_missing: report_unavailable
+    priority_class: interactive
+  background:
+    require_registered_model: true
+    allow_cloud_providers: false
+    on_capability_missing: report_unavailable
+    priority_class: bulk

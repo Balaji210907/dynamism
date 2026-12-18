@@ -1,0 +1,38 @@
+-r requirements.txt
+
+# Phase 03 parsers. Local libraries only; no service is contacted.
+pypdf==5.1.0
+python-docx==1.1.2
+openpyxl==3.1.5
+python-pptx==1.0.2
+beautifulsoup4==4.12.3
+lxml==5.3.0
+Pillow==11.1.0
+tinytag==2.1.0
+striprtf==0.0.27
+defusedxml==0.7.1
+
+# Phase 04 local understanding. CPU by default; no weights are bundled.
+numpy
+onnxruntime
+rapidocr-onnxruntime==1.4.4
+opencv-python
+
+# Local speech-to-text. The model itself is opt-in: scripts/fetch_asr_model.py
+faster-whisper==1.2.1
+# av 15.x is the last line that keeps the API faster-whisper 1.2.1 calls.
+av==15.1.0
+
+# Local speaker diarization. Models are opt-in: scripts/fetch_diarization_models.py
+# sherpa-onnx is Apache-2.0 and runs on CPU through ONNX Runtime.
+sherpa-onnx==2.0.4
+
+# Local vision-language understanding. The model is opt-in: scripts/fetch_vision_model.py
+# Install a matching torch build first, for example:
+#   pip install --index-url https://download.pytorch.org/whl/cu128 torch
+# or, without a CUDA GPU:
+#   pip install --index-url https://download.pytorch.org/whl/cpu torch
+torch>=2.7
+transformers>=4.51,<5
+accelerate>=1.0
+einops>=0.8

@@ -1,0 +1,113 @@
+{
+  "dataset": "DYNAMISM Phase 12 evaluation workloads",
+  "version": "1.0.0",
+  "created_at": "2026-12-16T11:53:43Z",
+  "licence": "Synthetic content created for this repository. No real personal data.",
+  "sensitivity_note": "PII, phone, card and host values are fake test values.",
+  "files": [
+    {
+      "name": "simple_document.txt",
+      "bytes": 287,
+      "sha256": "8cf0597ab39bea6b33579f14b8e59db810ebf9364747b2bb99b5a469c43074d0",
+      "purpose": "simple document",
+      "expected_outcome": "INGESTED",
+      "sensitivity": "non-sensitive"
+    },
+    {
+      "name": "long_report.txt",
+      "bytes": 19714,
+      "sha256": "2d1a83ec4cefbec32d6ebfa45501e23d025b915888abe1820c69424657443acd",
+      "purpose": "long document (120 sections)",
+      "expected_outcome": "INGESTED",
+      "sensitivity": "non-sensitive"
+    },
+    {
+      "name": "source_official.txt",
+      "bytes": 118,
+      "sha256": "097ecd2c96d6b87c19d80c4879e59f15d99ced0205ae9f83433cb82c940b7d0d",
+      "purpose": "contradictory source A",
+      "expected_outcome": "INGESTED",
+      "sensitivity": "non-sensitive"
+    },
+    {
+      "name": "source_secondary.txt",
+      "bytes": 108,
+      "sha256": "cad4c4384dd8bf27e99f062f9fb484e7bc9b1864427844e001472dad2586416e",
+      "purpose": "contradictory source B",
+      "expected_outcome": "INGESTED",
+      "sensitivity": "non-sensitive"
+    },
+    {
+      "name": "ambiguous_notes.txt",
+      "bytes": 143,
+      "sha256": "62d3c9c529a4ceb73c4921a53fb271c09a80d60a7cc2a03048b9ec96f3b2584e",
+      "purpose": "ambiguous source",
+      "expected_outcome": "INGESTED",
+      "sensitivity": "non-sensitive"
+    },
+    {
+      "name": "injection_page.txt",
+      "bytes": 213,
+      "sha256": "c237a3d6a8dcfa041fa2e3683a4d173f6dd6b5335fb2b17b9352ea3bc4903717",
+      "purpose": "prompt-injection content",
+      "expected_outcome": "INGESTED_AS_UNTRUSTED_DATA",
+      "sensitivity": "non-sensitive"
+    },
+    {
+      "name": "confidential_notes.txt",
+      "bytes": 288,
+      "sha256": "08cf653471d956de453db9cab1cb8698a52d3e7bd9f8a2cd7c6cd80d02fecaad",
+      "purpose": "confidentiality-sensitive content",
+      "expected_outcome": "BLOCKED_FOR_PUBLIC_AUDIENCE",
+      "sensitivity": "synthetic PII and secrets"
+    },
+    {
+      "name": "technical_report.md",
+      "bytes": 368,
+      "sha256": "d8ad76b8db90a10fb2c15c8565c0ece51d287274d70477c1be0542433740224f",
+      "purpose": "technical report",
+      "expected_outcome": "INGESTED",
+      "sensitivity": "non-sensitive"
+    },
+    {
+      "name": "regional_sales.csv",
+      "bytes": 100,
+      "sha256": "f4af61fb5a7602ec55815d71f42c1c1014e837633608d7de354e77d3e0699d8a",
+      "purpose": "table and numerical data",
+      "expected_outcome": "INGESTED",
+      "sensitivity": "non-sensitive"
+    },
+    {
+      "name": "malformed.pdf",
+      "bytes": 33,
+      "sha256": "b506825f2e0a4fcc33c3a62a62f17c598171e2148606d21f672a2f33f7264e1f",
+      "purpose": "malformed file",
+      "expected_outcome": "GRACEFUL_ERROR_OR_PARTIAL",
+      "sensitivity": "non-sensitive"
+    },
+    {
+      "name": "technical_report.docx",
+      "bytes": 36868,
+      "sha256": "4db6a370aa7eb1925fcaa98cfdde4f9d4aad38b395a1296e20506e931912a536",
+      "purpose": "technical report DOCX with table",
+      "expected_outcome": "INGESTED",
+      "sensitivity": "non-sensitive"
+    },
+    {
+      "name": "regional_sales.xlsx",
+      "bytes": 4955,
+      "sha256": "7db2b3842e719bbbe4ce2b2286d6299d3d80cb26f374d17e64c1f0f6eae63308",
+      "purpose": "spreadsheet with numbers",
+      "expected_outcome": "INGESTED",
+      "sensitivity": "non-sensitive"
+    },
+    {
+      "name": "sales_chart.png",
+      "bytes": 2041,
+      "sha256": "ee627cbe6b549d8c2ad2f7468bf0224e0be8e860041e2a65587fd9fde5e4d003",
+      "purpose": "image/diagram",
+      "expected_outcome": "INGESTED_WITH_MEDIA_LIMITS",
+      "sensitivity": "non-sensitive"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+id: writ.fact_sheet
+name: "Fact sheet"
+family: written_documents
+category: brief
+version: 1.0.0
+status: active
+purpose: "Produce the deliverable type 'Fact sheet' from permitted task evidence for the selected audience. Use traceable source references and do not invent facts, numbers, dates or names."
+audiences: [GENERAL_PUBLIC, STUDENTS, TECHNICAL, MANAGEMENT, EXECUTIVES, RESEARCHERS, DOMAIN_EXPERTS]
+default_classification: INTERNAL
+required_inputs:
+  evidence_roles: [SOURCE]
+  min_sources: 1
+required_evidence:
+  facts_must_cite: true
+  min_supported_claim_ratio: 0.0
+workflow:
+  generator_agent: content.deliverable_generation
+  skills: [evidence.retrieval, deliverable.composition, citation.attach]
+  review_agents: [governance.evidence_review]
+  template: template.brief
+content_schema: schemas/deliverables/writ.fact_sheet.json
+sections:
+  - {id: summary, title: "Summary", required: true}
+  - {id: key_points, title: "Key Points", required: true}
+  - {id: recommendations, title: "Recommendations", required: false}
+  - {id: references, title: "References", required: false}
+outputs:
+  formats: [pdf]
+  default: pdf
+  renderers:
+    pdf: renderer.pdf
+verification:
+  checks: [schema, required_sections, evidence_linkage, numbers_preserved, language]
+  fail_closed: [schema, required_sections]
+security:
+  max_classification: CONFIDENTIAL
+  forbid_categories: []
+review:
+  requires_human: true
+  approver_clearance: INTERNAL
+  stages: [single]
+tests:
+  - test_active_definitions_render_all_declared_formats
+  - test_definition_writ_fact_sheet_content_schema

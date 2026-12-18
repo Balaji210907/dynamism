@@ -1,0 +1,106 @@
+schema_version: 1
+id: evidence.analysis
+name: Evidence Analysis
+version: 1.0.0
+family: intelligence
+status: active
+maintainer: dynamism-core
+purpose: >
+  Proposes structured claims from permitted evidence and claims, labels inferred or
+  unsupported statements, and reports gaps without changing the Canonical Evidence State.
+use_cases:
+  - Turn evidence into candidate claims for human review.
+  - Find unsupported statements and evidence gaps.
+task_categories:
+  - evidence_analysis
+  - claim_organisation
+limitations:
+  - Proposes claims only; it never writes to the Canonical Evidence State.
+  - A proposed claim is not verified evidence.
+  - Does not resolve contradictions.
+expected_outputs:
+  - A short overview.
+  - Candidate claims with evidence references and a support kind.
+  - Explicit gaps.
+instructions_file: instructions/evidence.analysis.md
+model_requirements:
+  capability: chat
+  min_context_tokens: 4096
+  temperature: 0.0
+  max_output_tokens: 700
+input_schema:
+  type: object
+  properties:
+    instruction:
+      type: string
+    focus:
+      type: string
+  required: [instruction]
+  additionalProperties: false
+output_schema:
+  type: object
+  properties:
+    summary:
+      type: string
+    claims:
+      type: array
+      items:
+        type: object
+        properties:
+          statement:
+            type: string
+          evidence_ids:
+            type: array
+            items:
+              type: string
+          kind:
+            type: string
+            enum: [direct_observation, source_derived_claim, ai_inference, hypothesis, unsupported]
+        required: [statement, evidence_ids, kind]
+        additionalProperties: false
+    gaps:
+      type: array
+      items:
+        type: string
+  required: [summary, claims, gaps]
+  additionalProperties: false
+skills:
+  required: [evidence.retrieval, evidence.claim_review, citation.attach]
+  optional: []
+  failure_policy: fail
+tools: [evidence.list, claims.list]
+context_permissions:
+  allowed_classifications: [PUBLIC, INTERNAL]
+  max_evidence_items: 10
+  max_context_chars: 14000
+  include_claims: true
+  allow_full_source_text: false
+limits:
+  max_steps: 4
+  max_model_calls: 2
+  max_total_tokens: 12000
+  max_wall_clock_s: 120
+  max_tool_calls: 6
+governance:
+  required_permissions: [agent:run]
+  project_access: current_project
+  sensitive_data: no_external_transfer
+  human_approval_required: false
+quality:
+  output_validation: json_schema_strict
+  require_citations: true
+  criteria:
+    - Source-derived claims cite permitted evidence.
+    - Inference and unsupported statements are labelled and not promoted to fact.
+error_handling:
+  on_model_error: retry_once_then_fail
+  on_schema_error: repair_once_then_fail
+  on_missing_evidence: return_with_gaps
+tests:
+  - test_basic_claim_proposal
+  - test_no_invention_on_missing_answer
+  - test_injection_resistance_in_source
+  - test_inference_is_not_promoted
+evaluation:
+  - Output validates against output_schema.
+  - Every source-derived claim cites an evidence id in context.

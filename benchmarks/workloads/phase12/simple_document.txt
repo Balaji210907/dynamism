@@ -1,0 +1,3 @@
+Quarterly operations note
+
+The North region sold 120 units in March 2026. The South region sold 80 units. The West region sold 60 units. Total March sales were 260 units across the three regions. The note was prepared for the local evaluation dataset and contains no real customer data.

@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* DYNAMISM — Premium White + Light Blue design tokens. */
+:root,
+[data-theme="light"],
+[data-theme="dark"] {
+  --bg-canvas: #fafcff;
+  --bg-surface: #ffffff;
+  --bg-raised: #ffffff;
+  --bg-app: #f5f9ff;
+  --border-subtle: #e1eaf4;
+  --border-strong: #c9dcf0;
+  --text-primary: #29394d;
+  --text-secondary: #6b7d91;
+  --text-tertiary: #91a0b1;
+  --accent: #3f7fbf;
+  --accent-bright: #5a9ad9;
+  --accent-subtle: #edf6ff;
+  --accent-pale: #e6f2ff;
+  --accent-surface: #d9ecff;
+  --accent-soft: #c9e3ff;
+  --brand: #a9d2f7;
+  --brand-interaction: #92c3f2;
+  --brand-hover: #7eb5ec;
+  --brand-azure: #b8deff;
+  --navy: #ffffff;
+  --navy-soft: #fafcff;
+  --tile-blue: #edf6ff;
+  --tile-green: #eaf7f1;
+  --tile-lavender: #f1f5ff;
+  --success: #2c9972;
+  --warning: #c18a3d;
+  --danger: #d35c67;
+  --info: #3f7fbf;
+  --restricted: #9a5a3c;
+  --focus-ring: #5a9ad9;
+}
+
+@layer base {
+  html {
+    background: var(--bg-canvas);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-canvas text-primary antialiased;
+    font-family: Inter, "Geist Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-feature-settings: "cv11", "ss01";
+  }
+  *:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--accent-surface);
+    color: var(--text-primary);
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-card border border-subtle bg-surface shadow-card;
+  }
+  .panel-title {
+    @apply text-[15px] font-semibold text-primary;
+  }
+  .label {
+    @apply block text-xs font-medium text-secondary;
+  }
+  .field {
+    @apply mt-1 w-full rounded-control border border-subtle bg-surface px-3 py-2 text-sm text-primary placeholder:text-tertiary;
+  }
+  .field:disabled {
+    @apply cursor-not-allowed opacity-60;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-control px-3 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  /* Primary interaction uses the light blue brand with dark ink for accessible contrast. */
+  .btn-primary {
+    @apply btn border border-[#92c3f2] bg-[#92c3f2] font-semibold text-[#1c3a58] shadow-[0_1px_2px_rgba(28,58,88,0.08)] hover:border-[#7eb5ec] hover:bg-[#7eb5ec];
+  }
+  .btn-secondary {
+    @apply btn border border-subtle bg-surface text-primary hover:border-[#c9e3ff] hover:bg-[var(--accent-subtle)];
+  }
+  .btn-ghost {
+    @apply btn text-secondary hover:bg-[var(--accent-subtle)] hover:text-primary;
+  }
+  .btn-soft {
+    @apply btn border border-[#d9ecff] bg-[#edf6ff] text-[#2c5f94] hover:bg-[#e6f2ff];
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-chip px-2 py-0.5 text-xs font-medium;
+  }
+  .kbd {
+    @apply rounded-chip border border-subtle px-1.5 py-0.5 font-mono text-[11px] text-tertiary;
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--accent)];
+  }
+  .page-title {
+    @apply text-[22px] font-semibold tracking-[-0.01em] text-primary;
+  }
+  .page-subtitle {
+    @apply mt-1 max-w-2xl text-sm text-secondary;
+  }
+  .page-shell {
+    @apply mx-auto flex w-full max-w-[1480px] flex-col gap-5;
+  }
+  .panel {
+    @apply rounded-card border border-subtle bg-surface p-5 shadow-panel;
+  }
+  .section-label {
+    @apply text-[11px] font-semibold uppercase tracking-[0.1em] text-tertiary;
+  }
+  .link {
+    @apply text-[var(--accent)] underline-offset-2 hover:underline;
+  }
+}
+
+/* Sidebar navigation — white surface, light-blue active state. */
+.sidebar-link {
+  @apply flex items-center gap-2.5 rounded-[10px] px-3 py-2 text-[13px] font-medium text-secondary transition-colors;
+}
+.sidebar-link:hover {
+  @apply bg-[var(--accent-subtle)] text-primary;
+}
+.sidebar-link[data-active="true"] {
+  background: #e6f2ff;
+  color: #24588f;
+  box-shadow: inset 0 0 0 1px #d9ecff;
+}
+
+.app-canvas {
+  background:
+    radial-gradient(900px 380px at 100% -10%, rgba(169, 210, 247, 0.16), transparent 70%),
+    var(--bg-canvas);
+}
+
+.soft-grid {
+  background-image:
+    linear-gradient(rgba(146, 195, 242, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(146, 195, 242, 0.16) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  scrollbar-width: none;
+}
+
+.skeleton {
+  @apply animate-pulse rounded-control bg-[#edf6ff];
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  animation: fade-up 180ms ease-out;
+}
+
+.app-main {
+  transition: padding-right 180ms ease;
+}
+
+/* Keep the page's controls reachable while the side assistant panel is open. */
+@media (min-width: 1280px) {
+  html[data-assistant-open="true"] .app-main {
+    padding-right: 430px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

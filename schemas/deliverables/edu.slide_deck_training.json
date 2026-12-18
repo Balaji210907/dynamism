@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dynamism.local/schemas/deliverables/edu.slide_deck_training.json",
+  "title": "Training slide deck content schema",
+  "description": "Deliverable-specific content contract. Sections and blocks follow the generic DeliverableContent shape.",
+  "x-definition-id": "edu.slide_deck_training",
+  "x-required-sections": [
+    "context",
+    "findings",
+    "analysis",
+    "recommendations",
+    "next_steps"
+  ],
+  "x-section-ids": [
+    "context",
+    "findings",
+    "analysis",
+    "recommendations",
+    "next_steps"
+  ],
+  "type": "object",
+  "required": [
+    "definition_id",
+    "title",
+    "sections",
+    "citations",
+    "gaps"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "definition_id": {
+      "type": "string",
+      "const": "edu.slide_deck_training"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "subtitle": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "blocks"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "metadata": {
+      "type": "object"
+    }
+  }
+}

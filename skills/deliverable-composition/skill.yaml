@@ -1,0 +1,235 @@
+schema_version: 1
+id: deliverable.composition
+name: Deliverable Composition
+version: 1.0.0
+description: >
+  Composes structured, schema-validated deliverable content from permitted evidence for
+  one approved deliverable definition, adapted to audience, tone, language, detail
+  level, objective and style. Rendering is a separate deterministic stage.
+category: content
+origin: builtin
+status: active
+maintainer: dynamism-core
+licence: LicenseRef-Dynamism-Internal
+implementation: model_assisted
+purpose: Compose deliverable content sections and blocks that satisfy the deliverable contract.
+operations:
+  - compose required sections from permitted evidence
+  - structure findings as paragraphs, lists, tables and visual blocks
+  - record gaps where evidence is missing
+capabilities: [deliverable_composition, content_generation]
+instructions_file: instructions.md
+compatible_agents: [content.deliverable_generation]
+aliases: [deliverable-composition, Deliverable Composition]
+input_schema:
+  type: object
+  properties:
+    instruction:
+      type: string
+    focus:
+      type: string
+    evidence:
+      type: array
+      items:
+        type: object
+    claims:
+      type: array
+      items:
+        type: object
+  required: [instruction, evidence]
+  additionalProperties: false
+output_schema:
+  type: object
+  properties:
+    definition_id:
+      type: string
+    title:
+      type: string
+    subtitle:
+      type: string
+    sections:
+      type: array
+      items:
+        type: object
+        properties:
+          id:
+            type: string
+          title:
+            type: string
+          speaker_notes:
+            type: string
+          blocks:
+            type: array
+            items:
+              type: object
+              properties:
+                type:
+                  type: string
+                  enum: [paragraph, list, checklist, steps, table, key_values, metrics, quote, code, media, diagram, timeline, chart]
+                title:
+                  type: string
+                text:
+                  type: string
+                kind:
+                  type: string
+                  enum: [direct_observation, source_derived_claim, ai_inference, recommendation, hypothesis]
+                evidence_ids:
+                  type: array
+                  items:
+                    type: string
+                attribution:
+                  type: string
+                ordered:
+                  type: boolean
+                columns:
+                  type: array
+                  items:
+                    type: string
+                rows:
+                  type: array
+                  items:
+                    type: array
+                    items:
+                      type: string
+                items:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      text:
+                        type: string
+                      key:
+                        type: string
+                      value:
+                        type: string
+                      label:
+                        type: string
+                      unit:
+                        type: string
+                      checked:
+                        type: boolean
+                      evidence_ids:
+                        type: array
+                        items:
+                          type: string
+                      kind:
+                        type: string
+                        enum: [direct_observation, source_derived_claim, ai_inference, recommendation, hypothesis]
+                    additionalProperties: false
+                nodes:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                      label:
+                        type: string
+                      group:
+                        type: string
+                    required: [id, label]
+                    additionalProperties: false
+                edges:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      from:
+                        type: string
+                      to:
+                        type: string
+                      label:
+                        type: string
+                    required: [from, to]
+                    additionalProperties: false
+                events:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      when:
+                        type: string
+                      label:
+                        type: string
+                      detail:
+                        type: string
+                    required: [when, label]
+                    additionalProperties: false
+                chart_type:
+                  type: string
+                  enum: [bar, line, pie]
+                labels:
+                  type: array
+                  items:
+                    type: string
+                values:
+                  type: array
+                  items:
+                    type: number
+                alt:
+                  type: string
+                artifact_id:
+                  type: string
+              required: [type, kind, evidence_ids]
+              additionalProperties: false
+        required: [id, title, blocks]
+        additionalProperties: false
+    citations:
+      type: array
+      items:
+        type: object
+        properties:
+          evidence_id:
+            type: string
+          label:
+            type: string
+          source_id:
+            type: string
+        required: [evidence_id]
+        additionalProperties: false
+    gaps:
+      type: array
+      items:
+        type: object
+        properties:
+          section:
+            type: string
+          reason:
+            type: string
+        required: [reason]
+        additionalProperties: false
+  required: [definition_id, title, sections, citations, gaps]
+  additionalProperties: false
+requires:
+  capabilities: [chat]
+  tools: []
+  skills: []
+permissions:
+  data_access: [evidence, claims]
+  tool_allowlist: []
+  write_access: false
+  external_network_access: false
+  filesystem_access: false
+  execution: in_process
+limits:
+  max_calls: 2
+  max_wall_clock_s: 300
+  max_tool_calls: 0
+  max_total_tokens: 24000
+behaviour: >
+  Sends trusted instructions, the output schema and delimited evidence through the Model
+  Router and validates the JSON reply strictly. One repair attempt is allowed.
+failure_behaviour: >
+  Fails honestly on a missing model, timeout, cancellation or invalid JSON after one
+  repair attempt. Never invents missing sections or evidence.
+activation:
+  auto_detect: false
+  keywords: [deliverable, report, brief, presentation, composition]
+skills_conflicts: []
+provenance:
+  source: builtin:dynamism/apps/api/dynamism/services/agents/runtime.py
+  approval_status: approved
+  licence_review: done
+tests:
+  - test_deliverable_generation_agent_is_registered_with_existing_skills
+  - test_transformation_generates_content_for_deliverable

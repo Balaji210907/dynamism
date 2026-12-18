@@ -1,0 +1,100 @@
+schema_version: 1
+id: source.analysis
+name: Source Analysis
+version: 1.0.0
+description: >
+  Model-assisted analysis of permitted evidence into referenced findings, inference
+  labels and explicit coverage gaps. Used by the Research and Source Analysis agent.
+category: intelligence
+origin: builtin
+status: active
+maintainer: dynamism-core
+licence: LicenseRef-Dynamism-Internal
+implementation: model_assisted
+purpose: Turn permitted evidence into a bounded, evidence-referenced analysis.
+operations:
+  - read untrusted evidence as data
+  - produce findings with evidence ids and kind labels
+  - state gaps
+capabilities: [source_analysis, finding_extraction]
+instructions_file: instructions.md
+compatible_agents: [research.source_analysis]
+aliases: [source-analysis, Source Analysis]
+input_schema:
+  type: object
+  properties:
+    instruction:
+      type: string
+    focus:
+      type: string
+    evidence:
+      type: array
+      items:
+        type: object
+    claims:
+      type: array
+      items:
+        type: object
+  required: [instruction, evidence]
+  additionalProperties: false
+output_schema:
+  type: object
+  properties:
+    summary:
+      type: string
+    findings:
+      type: array
+      items:
+        type: object
+        properties:
+          statement:
+            type: string
+          evidence_ids:
+            type: array
+            items:
+              type: string
+          kind:
+            type: string
+            enum: [direct_observation, source_derived_claim, ai_inference, hypothesis, unsupported]
+        required: [statement, evidence_ids, kind]
+        additionalProperties: false
+    limitations:
+      type: array
+      items:
+        type: string
+  required: [summary, findings, limitations]
+  additionalProperties: false
+requires:
+  capabilities: [chat]
+  tools: []
+  skills: []
+permissions:
+  data_access: [evidence]
+  tool_allowlist: []
+  write_access: false
+  external_network_access: false
+  filesystem_access: false
+  execution: in_process
+limits:
+  max_calls: 2
+  max_wall_clock_s: 120
+  max_tool_calls: 0
+  max_total_tokens: 12000
+behaviour: >
+  Sends the trusted instructions, output schema and delimited evidence to the Model
+  Router, validates the JSON reply against output_schema, and retries once on a schema
+  failure before failing the step.
+failure_behaviour: >
+  Fails the skill when the router reports no model, a timeout, a cancelled request or
+  invalid JSON after one repair attempt. No mock result is substituted.
+activation:
+  auto_detect: false
+  keywords: [analyse, analysis, source, findings]
+skills_conflicts: []
+provenance:
+  source: builtin:dynamism/apps/api/dynamism/services/agents/runtime.py
+  approval_status: approved
+  licence_review: done
+tests:
+  - test_research_agent_uses_source_analysis
+  - test_model_output_repair_once

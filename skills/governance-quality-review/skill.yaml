@@ -1,0 +1,100 @@
+schema_version: 1
+id: governance.quality_review
+name: Evidence Quality Review
+version: 1.0.0
+description: >
+  Model-assisted review of permitted evidence and claims for unsupported statements,
+  missing citations, contradictions and possible disclosure issues. Advisory findings only.
+category: governance
+origin: builtin
+status: active
+maintainer: dynamism-core
+licence: LicenseRef-Dynamism-Internal
+implementation: model_assisted
+purpose: Report evidence-quality findings to a human reviewer without making release decisions.
+operations:
+  - inspect evidence and claims
+  - report findings with severity and target
+  - flag missing support or citations
+capabilities: [evidence_quality_review, issue_reporting]
+instructions_file: instructions.md
+compatible_agents: [governance.evidence_review]
+aliases: [governance-quality-review, Evidence Quality Review]
+input_schema:
+  type: object
+  properties:
+    instruction:
+      type: string
+    focus:
+      type: string
+    evidence:
+      type: array
+      items:
+        type: object
+    claims:
+      type: array
+      items:
+        type: object
+  required: [instruction, evidence, claims]
+  additionalProperties: false
+output_schema:
+  type: object
+  properties:
+    overall:
+      type: string
+    findings:
+      type: array
+      items:
+        type: object
+        properties:
+          code:
+            type: string
+            enum: [UNSUPPORTED_CLAIM, MISSING_CITATION, CONTRADICTION, INSUFFICIENT_EVIDENCE, POSSIBLE_DISCLOSURE, OTHER]
+          severity:
+            type: string
+            enum: [high, medium, low, info]
+          target:
+            type: string
+          detail:
+            type: string
+          evidence_ids:
+            type: array
+            items:
+              type: string
+        required: [code, severity, target, detail, evidence_ids]
+        additionalProperties: false
+  required: [overall, findings]
+  additionalProperties: false
+requires:
+  capabilities: [chat]
+  tools: [claims.list]
+  skills: []
+permissions:
+  data_access: [evidence, claims]
+  tool_allowlist: [claims.list]
+  write_access: false
+  external_network_access: false
+  filesystem_access: false
+  execution: in_process
+limits:
+  max_calls: 2
+  max_wall_clock_s: 120
+  max_tool_calls: 2
+  max_total_tokens: 14000
+behaviour: >
+  Calls claims.list, sends evidence and claims as delimited data through the Model
+  Router, and returns findings that identify a target and supporting evidence ids.
+failure_behaviour: >
+  Fails on a tool denial, missing model, timeout, cancellation or invalid JSON after one
+  repair attempt. It never produces an approval or release action.
+activation:
+  auto_detect: false
+  keywords: [review, quality, verify, citation, contradiction]
+skills_conflicts: []
+provenance:
+  source: builtin:dynamism/apps/api/dynamism/services/agents/runtime.py
+  approval_status: approved
+  licence_review: done
+tests:
+  - test_governance_agent_reports_findings_never_approval
+  - test_governance_agent_marks_incomplete_support

@@ -1,0 +1,83 @@
+version: 1
+description: >
+  Versioned deliverable layout templates. A template controls presentation structure and
+  renderer options only. It never presets facts, evidence or citations.
+templates:
+  - id: template.document
+    version: 1.0.0
+    description: Standard document layout with numbered headings and references.
+    preferred_format: pdf
+    include_citations: true
+    include_notes: false
+  - id: template.brief
+    version: 1.0.0
+    description: Short brief layout with summary first.
+    preferred_format: pdf
+    include_citations: true
+    include_notes: false
+  - id: template.memo
+    version: 1.0.0
+    description: Memo layout with purpose, background and recommendation.
+    preferred_format: pdf
+    include_citations: true
+    include_notes: false
+  - id: template.report
+    version: 1.0.0
+    description: Report layout with sumfindings, analysis and limitations.
+    preferred_format: pdf
+    include_citations: true
+    include_notes: false
+  - id: template.slides
+    version: 1.0.0
+    description: Presentation layout with one slide per content section.
+    preferred_format: pptx
+    include_citations: true
+    include_notes: false
+  - id: template.tabular
+    version: 1.0.0
+    description: Spreadsheet layout with one sheet per table block.
+    preferred_format: xlsx
+    include_citations: true
+    include_notes: false
+  - id: template.visual
+    version: 1.0.0
+    description: Diagram and infographic layout drawn from structured visual blocks.
+    preferred_format: svg
+    include_citations: true
+    include_notes: false
+  - id: template.social
+    version: 1.0.0
+    description: Public communication layout with message and key points.
+    preferred_format: md
+    include_citations: true
+    include_notes: false
+  - id: template.script
+    version: 1.0.0
+    description: Narration or video script layout with production notes.
+    preferred_format: md
+    include_citations: true
+    include_notes: false
+  - id: template.checklist
+    version: 1.0.0
+    description: Checklist layout with tick boxes.
+    preferred_format: pdf
+    include_citations: true
+    include_notes: false
+  - id: template.procedure
+    version: 1.0.0
+    description: Procedure layout with purpose, steps and verification.
+    preferred_format: pdf
+    include_citations: true
+    include_notes: false
+  - id: template.education
+    version: 1.0.0
+    description: Lesson and training layout.
+    preferred_format: pdf
+    include_citations: true
+    include_notes: false
+  - id: template.spec
+    version: 1.0.0
+    description: Technical specification layout.
+    preferred_format: json
+    include_citations: true
+    include_notes: false

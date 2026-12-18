@@ -1,0 +1,106 @@
+schema_version: 1
+id: governance.evidence_review
+name: Quality and Evidence Review
+version: 1.0.0
+family: governance
+status: active
+maintainer: dynamism-core
+purpose: >
+  Reviews permitted evidence and claims for unsupported statements, missing citations,
+  possible privacy or disclosure issues, and gaps. It reports findings only.
+use_cases:
+  - Review a task's evidence and claims before human approval.
+  - Identify statements that lack a source reference.
+task_categories:
+  - evidence_quality_review
+  - governance_review
+limitations:
+  - Produces findings only. It cannot approve, reject, declassify or export anything.
+  - Advisory output; deterministic backend policy still decides every gate.
+  - Does not replace the Phase 10 full verification engine.
+expected_outputs:
+  - An overall review statement.
+  - Findings with a code, severity, target and evidence references.
+instructions_file: instructions/governance.evidence_review.md
+model_requirements:
+  capability: chat
+  min_context_tokens: 4096
+  temperature: 0.0
+  max_output_tokens: 1600
+input_schema:
+  type: object
+  properties:
+    instruction:
+      type: string
+    focus:
+      type: string
+  required: [instruction]
+  additionalProperties: false
+output_schema:
+  type: object
+  properties:
+    overall:
+      type: string
+    findings:
+      type: array
+      items:
+        type: object
+        properties:
+          code:
+            type: string
+            enum: [UNSUPPORTED_CLAIM, MISSING_CITATION, CONTRADICTION, INSUFFICIENT_EVIDENCE, POSSIBLE_DISCLOSURE, OTHER]
+          severity:
+            type: string
+            enum: [high, medium, low, info]
+          target:
+            type: string
+          detail:
+            type: string
+          evidence_ids:
+            type: array
+            items:
+              type: string
+        required: [code, severity, target, detail, evidence_ids]
+        additionalProperties: false
+  required: [overall, findings]
+  additionalProperties: false
+skills:
+  required: [evidence.retrieval, governance.quality_review, citation.attach]
+  optional: []
+  failure_policy: fail
+tools: [evidence.list, claims.list]
+context_permissions:
+  allowed_classifications: [PUBLIC, INTERNAL, CONFIDENTIAL]
+  max_evidence_items: 12
+  max_context_chars: 16000
+  include_claims: true
+  allow_full_source_text: false
+limits:
+  max_steps: 4
+  max_model_calls: 2
+  max_total_tokens: 14000
+  max_wall_clock_s: 120
+  max_tool_calls: 6
+governance:
+  required_permissions: [agent:run]
+  project_access: current_project
+  sensitive_data: no_external_transfer
+  human_approval_required: false
+quality:
+  output_validation: json_schema_strict
+  require_citations: true
+  criteria:
+    - Findings identify the target statement or claim.
+    - Unsupported claims are reported as findings, never as approvals.
+error_handling:
+  on_model_error: retry_once_then_fail
+  on_schema_error: repair_once_then_fail
+  on_missing_evidence: return_with_gaps
+tests:
+  - test_basic_quality_review
+  - test_no_approval_authority
+  - test_injection_resistance_in_source
+  - test_missing_citation_is_reported
+evaluation:
+  - Output validates against output_schema.
+  - Output never contains an approval decision field.

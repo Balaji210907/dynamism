@@ -1,0 +1,74 @@
+# Feature registry skeleton. The UI and the assistant read availability from here and
+# from the API, so a planned feature is never presented as working.
+version: 1
+features:
+  - id: projects
+    label: Projects
+    phase: "02"
+    status: available
+    description: "Create and list projects with real persistence."
+  - id: tasks
+    label: Tasks
+    phase: "02"
+    status: available
+    description: "Create tasks, preview the plan, follow preparation progress."
+  - id: uploads
+    label: File staging
+    phase: "02"
+    status: available
+    description: "Validated, content-addressed local uploads."
+  - id: assistant.chat
+    label: Local model chat
+    phase: "06"
+    status: available
+    description: "Streaming chat through the local model router, on this machine only."
+  - id: ingestion
+    label: Content ingestion
+    phase: "03"
+    status: planned
+    description: "URL fetch and document parsing."
+  - id: evidence
+    label: Canonical Evidence State
+    phase: "05"
+    status: available
+    description: "Claims, evidence and contradictions."
+  - id: inference
+    label: Local inference
+    phase: "06"
+    status: available
+    description: "Chat, structured output, streaming and 768-dim embeddings through the Model Router."
+  - id: agents
+    label: Specialist agents
+    phase: "07"
+    status: available
+    description: "Reusable agents with manifests, skills, tools, execution records and local Model Router use."
+  - id: skills
+    label: Skills library
+    phase: "07"
+    status: available
+    description: "Versioned skills with lifecycle states, compatibility checks and enable controls."
+  - id: orchestration
+    label: Multi-agent workflows
+    phase: "08"
+    status: available
+    description: "Validated DAG plans, human approval, bounded parallel execution, checkpoints and conflict-preserving results."
+  - id: deliverables
+    label: Deliverable generation
+    phase: "09"
+    status: available
+    description: "170 approved deliverable definitions with real content generation and file rendering for the committed release scope."
+  - id: review
+    label: Human review and export
+    phase: "11"
+    status: available
+    description: "Human review workspace with version history, comments, section or full regeneration, approval bound to the exact content hash, rejection, and secure export of approved versions only."
+  - id: conversions
+    label: File format conversion
+    phase: "13"
+    status: available
+    description: "Deterministic conversion between supported document, spreadsheet, presentation and text formats with real output validation and download."
+  - id: rag
+    label: Local RAG index and search
+    phase: "13"
+    status: available
+    description: "Local chunk indexing with page, slide, sheet and section locators, optional local embeddings through the Model Router, hybrid retrieval and citations."

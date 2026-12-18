@@ -1,0 +1,99 @@
+schema_version: 1
+id: evidence.claim_review
+name: Structured Claim Review
+version: 1.0.0
+description: >
+  Model-assisted proposal of candidate claims from permitted evidence and existing
+  claims, with support kinds and gaps. Used by the Evidence Analysis agent.
+category: evidence
+origin: builtin
+status: active
+maintainer: dynamism-core
+licence: LicenseRef-Dynamism-Internal
+implementation: model_assisted
+purpose: Organise source statements into candidate claims for human review only.
+operations:
+  - read evidence and existing claims
+  - propose candidate claims with evidence ids and support kind
+  - list gaps
+capabilities: [claim_identification, evidence_linking]
+instructions_file: instructions.md
+compatible_agents: [evidence.analysis]
+aliases: [evidence-claim-review, Structured Claim Review]
+input_schema:
+  type: object
+  properties:
+    instruction:
+      type: string
+    focus:
+      type: string
+    evidence:
+      type: array
+      items:
+        type: object
+    claims:
+      type: array
+      items:
+        type: object
+  required: [instruction, evidence, claims]
+  additionalProperties: false
+output_schema:
+  type: object
+  properties:
+    summary:
+      type: string
+    claims:
+      type: array
+      items:
+        type: object
+        properties:
+          statement:
+            type: string
+          evidence_ids:
+            type: array
+            items:
+              type: string
+          kind:
+            type: string
+            enum: [direct_observation, source_derived_claim, ai_inference, hypothesis, unsupported]
+        required: [statement, evidence_ids, kind]
+        additionalProperties: false
+    gaps:
+      type: array
+      items:
+        type: string
+  required: [summary, claims, gaps]
+  additionalProperties: false
+requires:
+  capabilities: [chat]
+  tools: [claims.list]
+  skills: []
+permissions:
+  data_access: [evidence, claims]
+  tool_allowlist: [claims.list]
+  write_access: false
+  external_network_access: false
+  filesystem_access: false
+  execution: in_process
+limits:
+  max_calls: 2
+  max_wall_clock_s: 120
+  max_tool_calls: 2
+  max_total_tokens: 12000
+behaviour: >
+  Calls claims.list for the current task, sends evidence and claims as delimited data to
+  the Model Router, and validates candidate claims against the strict output schema.
+failure_behaviour: >
+  Fails on a tool denial, missing model, timeout, cancellation or invalid JSON after one
+  repair attempt. Candidate claims are never written to the Canonical Evidence State.
+activation:
+  auto_detect: false
+  keywords: [claims, evidence, extract, analyse]
+skills_conflicts: []
+provenance:
+  source: builtin:dynamism/apps/api/dynamism/services/agents/runtime.py
+  approval_status: approved
+  licence_review: done
+tests:
+  - test_evidence_agent_proposes_claims_without_writing_ces
+  - test_evidence_agent_labels_inference

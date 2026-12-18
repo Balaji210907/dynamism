@@ -1,0 +1,39 @@
+# Python
+.venv/
+.venv-paddle/
+.run/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+
+# Node
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# Local data: database, blobs, logs, uploads, backups. Never commit.
+data/
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.local
+
+# Benchmarks output
+benchmarks/results/
+
+# Local model weights. Downloaded on purpose with the scripts/fetch_*.py files.
+models/whisper/
+models/vision/
+models/diarization/
+models/paddleocr/
+models/rerank/
+
+# OS noise
+.DS_Store
+Thumbs.db

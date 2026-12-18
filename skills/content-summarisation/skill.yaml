@@ -1,0 +1,99 @@
+schema_version: 1
+id: content.summarisation
+name: Evidence-Grounded Summarisation
+version: 1.0.0
+description: >
+  Model-assisted summarisation of permitted evidence into a concise summary, ordered key
+  points and open questions. Used by the Summarisation and Content Organisation agent.
+category: content
+origin: builtin
+status: active
+maintainer: dynamism-core
+licence: LicenseRef-Dynamism-Internal
+implementation: model_assisted
+purpose: Prepare an internal, evidence-referenced summary without inventing facts.
+operations:
+  - summarise permitted evidence
+  - organise key points
+  - list unanswered questions
+capabilities: [summarisation, content_organisation]
+instructions_file: instructions.md
+compatible_agents: [content.summarisation]
+aliases: [content-summarisation, Evidence-Grounded Summarisation]
+input_schema:
+  type: object
+  properties:
+    instruction:
+      type: string
+    focus:
+      type: string
+    evidence:
+      type: array
+      items:
+        type: object
+    claims:
+      type: array
+      items:
+        type: object
+  required: [instruction, evidence]
+  additionalProperties: false
+output_schema:
+  type: object
+  properties:
+    summary:
+      type: string
+    key_points:
+      type: array
+      items:
+        type: object
+        properties:
+          point:
+            type: string
+          evidence_ids:
+            type: array
+            items:
+              type: string
+          kind:
+            type: string
+            enum: [direct_observation, source_derived_claim, ai_inference, hypothesis, unsupported]
+        required: [point, evidence_ids, kind]
+        additionalProperties: false
+    open_questions:
+      type: array
+      items:
+        type: string
+  required: [summary, key_points, open_questions]
+  additionalProperties: false
+requires:
+  capabilities: [chat]
+  tools: []
+  skills: []
+permissions:
+  data_access: [evidence]
+  tool_allowlist: []
+  write_access: false
+  external_network_access: false
+  filesystem_access: false
+  execution: in_process
+limits:
+  max_calls: 2
+  max_wall_clock_s: 120
+  max_tool_calls: 0
+  max_total_tokens: 12000
+behaviour: >
+  Sends trusted instructions, the output schema and delimited evidence through the
+  Model Router and validates the JSON reply strictly. One repair attempt is allowed.
+failure_behaviour: >
+  Fails honestly on a missing model, timeout, cancellation or invalid JSON after one
+  repair attempt.
+activation:
+  auto_detect: false
+  keywords: [summarise, summary, overview, key points]
+skills_conflicts: []
+provenance:
+  source: builtin:dynamism/apps/api/dynamism/services/agents/runtime.py
+  approval_status: approved
+  licence_review: done
+tests:
+  - test_summarisation_agent_uses_content_skill
+  - test_model_output_repair_once

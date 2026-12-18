@@ -1,0 +1,65 @@
+schema_version: 1
+id: claims.retrieval
+name: Claims Context Retrieval
+version: 1.0.0
+description: >
+  Optional reusable skill that reads existing task claims through claims.list and adds
+  them as untrusted context for agents that may need the current claim set.
+category: evidence
+origin: builtin
+status: active
+maintainer: dynamism-core
+licence: LicenseRef-Dynamism-Internal
+implementation: deterministic
+purpose: Add a bounded, permission-filtered claim set to an agent's context when requested.
+operations:
+  - list current task claims
+  - filter classifications
+capabilities: [claim_retrieval, context_enrichment]
+compatible_agents: [research.source_analysis, content.summarisation]
+aliases: [claims-retrieval, Claims Context Retrieval]
+input_schema:
+  type: object
+  properties: {}
+  required: []
+  additionalProperties: false
+output_schema:
+  type: object
+  properties:
+    claims_count:
+      type: integer
+  required: [claims_count]
+  additionalProperties: false
+requires:
+  capabilities: []
+  tools: [claims.list]
+  skills: []
+permissions:
+  data_access: [claims]
+  tool_allowlist: [claims.list]
+  write_access: false
+  external_network_access: false
+  filesystem_access: false
+  execution: in_process
+limits:
+  max_calls: 2
+  max_wall_clock_s: 30
+  max_tool_calls: 2
+  max_total_tokens: 12000
+behaviour: >
+  Calls claims.list once for the task and keeps claims whose classification the agent is
+  allowed to see. It never writes or verifies a claim.
+failure_behaviour: >
+  Refuses the tool when the agent or skill has no claim permission. Returns an empty set
+  when no permitted claim exists.
+activation:
+  auto_detect: true
+  keywords: [claims, existing claims, verification, support]
+skills_conflicts: []
+provenance:
+  source: builtin:dynamism/apps/api/dynamism/services/agents/runtime.py
+  approval_status: approved
+  licence_review: done
+tests:
+  - test_claims_retrieval_is_optional_and_reusable
+  - test_auto_skill_selection_is_explicit_in_the_record

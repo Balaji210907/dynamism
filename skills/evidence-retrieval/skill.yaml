@@ -1,0 +1,71 @@
+schema_version: 1
+id: evidence.retrieval
+name: Evidence Retrieval
+version: 1.0.0
+description: >
+  Retrieves active Canonical Evidence State spans for the current task through the
+  registered evidence.list tool, then filters them to the agent's permitted
+  classifications and context budget.
+category: evidence
+origin: builtin
+status: active
+maintainer: dynamism-core
+licence: LicenseRef-Dynamism-Internal
+implementation: deterministic
+purpose: Read a bounded, permission-filtered evidence set that the calling agent may use.
+operations:
+  - list current task evidence
+  - filter classifications
+  - trim to context budget
+capabilities: [evidence_retrieval, classification_filtering]
+compatible_agents: ["*"]
+aliases: [evidence-retrieval, Evidence Retrieval]
+input_schema:
+  type: object
+  properties: {}
+  required: []
+  additionalProperties: false
+output_schema:
+  type: object
+  properties:
+    evidence_count:
+      type: integer
+    withheld:
+      type: object
+    token_estimate:
+      type: integer
+  required: [evidence_count, withheld, token_estimate]
+  additionalProperties: false
+requires:
+  capabilities: []
+  tools: [evidence.list]
+  skills: []
+permissions:
+  data_access: [evidence]
+  tool_allowlist: [evidence.list]
+  write_access: false
+  external_network_access: false
+  filesystem_access: false
+  execution: in_process
+limits:
+  max_calls: 2
+  max_wall_clock_s: 30
+  max_tool_calls: 2
+  max_total_tokens: 12000
+behaviour: >
+  Calls evidence.list once for the task, excludes classifications not allowed by the
+  agent, records withheld counts and trims items to the agent's item and character limit.
+failure_behaviour: >
+  Refuses an unregistered or disallowed tool. With no permitted evidence it returns an
+  empty set with withheld counts rather than substituting outside data.
+activation:
+  auto_detect: false
+  keywords: [evidence, source, retrieve]
+skills_conflicts: []
+provenance:
+  source: builtin:dynamism/apps/api/dynamism/services/agents/runtime.py
+  approval_status: approved
+  licence_review: done
+tests:
+  - test_evidence_retrieval_returns_only_permitted_classifications
+  - test_evidence_retrieval_is_reused_by_all_agents
